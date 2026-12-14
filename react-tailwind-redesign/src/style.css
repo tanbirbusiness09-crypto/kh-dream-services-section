@@ -14,3 +14,60 @@
 @media(max-width:700px){.main-hero{display:block;padding:28px 22px 12px}.hero-left h1{font-size:41px}.hero-left>p{font-size:13px}.hero-right{height:405px;max-width:540px;margin:17px auto 0}.round-photo{width:65%;top:12%;left:18%}.orbit{left:8%;top:7%}.aircraft{top:5%}.float-card{transform:scale(.83)}.visa-float{right:0}.business-float{left:0}.travel-float{right:0}.services-row{padding:0 18px}.airlines-strip{margin:20px 15px 36px}.navbar{height:70px}.nav-inner{padding:0 12px}.brand-emblem svg{width:40px;height:43px}.brand-type strong{font-size:16px}.brand-type small{font-size:8px}.lang-button,.book-button{display:none}}
 @media(max-width:440px){.main-hero{padding:30px 19px 0}.hero-left h1{font-size:35px;letter-spacing:-1.4px}.hero-buttons{gap:8px}.primary-btn,.secondary-btn{font-size:10px;padding:0 12px;min-height:43px}.trust-points{gap:6px}.trust-points>span{font-size:8px;padding:7px}.hero-right{height:320px}.round-photo{top:13%;left:17%;width:66%}.orbit{width:84%;left:8%}.aircraft{width:31%}.saudi-flag{right:0;top:37%;width:56px}.float-card{transform:scale(.66);transform-origin:center;padding:9px;min-width:138px}.visa-float{right:-20%;top:3%}.business-float{left:-19%;bottom:15%}.travel-float{right:-19%;bottom:13%}.services-row{grid-template-columns:1fr 1fr;gap:9px;padding:0 12px}.service-card{min-height:170px;padding:13px 12px}.service-top{display:block}.service-icon{margin-bottom:7px}.service-top h2{font-size:11px}.service-top p{font-size:9px}.service-action{margin-top:13px;font-size:9px}.stats-row{margin:12px 12px 0;padding:5px}.stats-row>div{gap:9px;padding:13px 6px}.stat-icon{flex-basis:36px;height:36px}.stat-icon svg{width:20px}.stats-row strong{font-size:14px}.stats-row small,.stats-row em{font-size:8px}.airline-names{gap:12px}.airline-names span{font-size:12px}.support-fab{padding:5px}.support-fab strong{display:none}}
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{transition:none!important;scroll-behavior:auto!important}}
+/* Hero visual refinement: Riyadh Kingdom Centre photo, realistic jet, balanced floating cards */
+.main-hero{grid-template-columns:45% 55%;padding:32px clamp(30px,3.7vw,64px) 24px;min-height:550px;column-gap:0}
+.hero-left{padding-right:20px}
+.hero-left h1{font-size:clamp(40px,3.65vw,57px);letter-spacing:-2.2px;line-height:1.16}
+.hero-right{height:535px;max-width:760px;justify-self:stretch}
+.round-photo{width:min(67%,480px);aspect-ratio:1;left:50%;top:50%;transform:translate(-50%,-50%);border:5px solid #ffffffde;box-shadow:0 15px 49px #223f7131}
+.round-photo>img{object-fit:cover;object-position:54% 48%;filter:saturate(1.04) contrast(1.02)}
+.round-wash{background:linear-gradient(0deg,#162b6920,transparent 49%)}
+.orbit{left:50%;top:50%;transform:translate(-50%,-50%) rotate(-13deg);width:min(86%,615px);aspect-ratio:1}
+.orbit-two{left:50%;top:50%;transform:translate(-50%,-50%);width:min(73%,525px);border:1px solid #ffffffb8}
+.aircraft{position:absolute;z-index:9;width:32%;max-width:240px;top:3%;left:41%;transform:rotate(-12deg);filter:drop-shadow(0 9px 9px #233e7a3b)}
+.aircraft img{display:block;width:100%;height:auto;object-fit:contain}
+.saudi-flag{width:76px;top:39%;right:4%;padding:6px;border-radius:12px;transform:rotate(4deg);z-index:8}
+.float-card{min-width:166px;padding:13px 15px;gap:11px;border-radius:15px;background:#fffffff2;box-shadow:0 11px 28px #1b387a27}
+.float-card strong{font-size:11px}
+.float-card small{font-size:9.7px}
+.visa-float{top:10%;right:1.5%}
+.business-float{left:2%;bottom:14%}
+.travel-float{right:0;bottom:13%}
+.orbit-dot.dot-one{left:8%;top:37%}
+.orbit-dot.dot-two{right:3%;top:53%}
+.orbit-dot.dot-three{right:12%;bottom:9%}
+@media(max-width:1260px){
+ .main-hero{grid-template-columns:46% 54%;padding:22px 25px;min-height:490px}
+ .hero-right{height:470px}
+ .round-photo{width:min(69%,405px)}
+ .orbit{width:min(86%,480px)}
+ .float-card{min-width:130px}
+}
+@media(max-width:980px){
+ .main-hero{grid-template-columns:1fr 1fr;min-height:430px;padding:15px 20px}
+ .hero-right{height:420px}
+ .round-photo{width:min(68%,350px)}
+ .visa-float{right:-3%;top:9%}
+ .business-float{left:-2%;bottom:16%}
+ .travel-float{right:-4%;bottom:15%}
+}
+@media(max-width:700px){
+ .main-hero{display:block;padding:30px 20px 5px}
+ .hero-right{height:420px;max-width:530px;margin:10px auto 0}
+ .round-photo{width:70%}
+ .orbit{width:88%}
+ .aircraft{top:4%;left:39%;width:34%}
+ .visa-float{right:1%;top:9%}
+ .business-float{left:0;bottom:14%}
+ .travel-float{right:0;bottom:13%}
+}
+@media(max-width:440px){
+ .hero-right{height:340px;margin-top:0}
+ .round-photo{width:68%}
+ .aircraft{width:32%;left:41%;top:7%}
+ .saudi-flag{width:55px;top:41%;right:0}
+ .float-card{min-width:142px}
+ .visa-float{right:-18%;top:5%}
+ .business-float{left:-18%;bottom:14%}
+ .travel-float{right:-18%;bottom:13%}
+}
