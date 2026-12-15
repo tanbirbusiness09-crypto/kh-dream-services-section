@@ -26,7 +26,7 @@ tailwind.config = { theme: { extend: {
   .reveal{opacity:0;transform:translateY(26px);transition:opacity .7s ease,transform .7s cubic-bezier(.22,.8,.3,1)}
   .reveal.in{opacity:1;transform:none}
   @media (prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none;transition:none} html{scroll-behavior:auto}}
-  .hero-wash{background:radial-gradient(720px 420px at 12% 8%,rgba(255,233,180,.75),transparent 62%),radial-gradient(760px 460px at 88% 12%,rgba(205,240,220,.65),transparent 62%),linear-gradient(180deg,#FFFEF8,#FFF9E8)}
+  .hero-wash{background:radial-gradient(720px 420px at 10% 6%,rgba(147,197,253,.45),transparent 62%),radial-gradient(640px 420px at 90% 10%,rgba(252,165,165,.32),transparent 62%),linear-gradient(180deg,#EAF3FF 0%,#F4F9FF 55%,#E1EEFF 100%)}
   .dest-section{background:linear-gradient(180deg,#EAF4FF 0%,#F5FAFF 55%,#EDF6FF 100%)}
   .dest img{transition:transform .5s ease}
   .dest:hover img{transform:scale(1.06)}
@@ -148,12 +148,14 @@ function Reveal({
 }
 function Eyebrow({
   children,
-  dark = false
+  dark = false,
+  tone = ""
 }) {
+  const blueRed = tone === "blueRed";
   return /*#__PURE__*/React.createElement("span", {
-    className: "inline-flex items-center gap-2 rounded-full border px-4 py-1.5 text-[13px] font-semibold " + (dark ? "border-gold/60 text-gold bg-white/5" : "border-gold/40 bg-cream text-golddeep")
+    className: "inline-flex items-center gap-2 rounded-full border px-4 py-1.5 text-[13px] font-semibold " + (blueRed ? "border-red-200 bg-white/90 text-[#C8102E] shadow-[0_6px_18px_-10px_rgba(225,29,46,.5)]" : dark ? "border-gold/60 text-gold bg-white/5" : "border-gold/40 bg-cream text-golddeep")
   }, /*#__PURE__*/React.createElement("span", {
-    className: "h-2 w-2 rounded-full bg-gold"
+    className: "h-2 w-2 rounded-full " + (blueRed ? "bg-[#E11D2E]" : "bg-gold")
   }), children);
 }
 function Logo({
@@ -369,23 +371,23 @@ function Stat({
   }, []);
   return /*#__PURE__*/React.createElement("div", {
     ref: ref,
-    className: "rounded-[20px] border border-cream bg-gradient-to-b from-cream/70 to-white px-4 py-6 text-center shadow-card"
+    className: "rounded-[20px] border border-[#D7E7F7] bg-gradient-to-b from-white to-[#EAF3FF] px-4 py-6 text-center shadow-card"
   }, /*#__PURE__*/React.createElement("span", {
-    className: "mx-auto grid h-12 w-12 place-items-center rounded-full bg-cream text-gold"
+    className: "mx-auto grid h-12 w-12 place-items-center rounded-full bg-[#DBEAFE] text-[#0B4FBE]"
   }, /*#__PURE__*/React.createElement(Icon, {
     d: icon
   })), /*#__PURE__*/React.createElement("div", {
-    className: "mt-3 text-4xl font-extrabold text-navy",
+    className: "mt-3 text-4xl font-extrabold text-[#0A2A5E]",
     "aria-label": placeholder
   }, "\u2014"), /*#__PURE__*/React.createElement("div", {
-    className: "mx-auto mt-2 h-[3px] w-8 rounded bg-gold",
+    className: "mx-auto mt-2 h-[3px] w-8 rounded bg-[#E11D2E]",
     style: {
       width: 8 + n * 0.24 + "px"
     }
   }), /*#__PURE__*/React.createElement("div", {
     className: "mt-2.5 text-sm font-medium text-slate2"
   }, label, " ", /*#__PURE__*/React.createElement("span", {
-    className: "text-[11px] uppercase tracking-wide text-golddeep"
+    className: "text-[11px] uppercase tracking-wide text-[#C8102E]"
   }, "(", placeholder, ")")));
 }
 function Flag({ code }) {
@@ -580,21 +582,21 @@ function App() {
     id: "home",
     className: "hero-wash overflow-hidden"
   }, /*#__PURE__*/React.createElement("div", {
-    className: "mx-auto max-w-[1280px] px-4 pb-12 pt-10 sm:px-6 sm:pt-14 lg:pb-16 lg:pt-16"
+    className: "mx-auto max-w-[1280px] px-4 pb-12 pt-10 sm:px-6 sm:pt-12 lg:pb-14 lg:pt-14"
   }, /*#__PURE__*/React.createElement("div", {
-    className: "grid items-center gap-10 lg:grid-cols-[1.02fr_.98fr] lg:gap-10"
+    className: "grid items-center gap-8 lg:grid-cols-[1.08fr_.92fr] lg:gap-12"
   }, /*#__PURE__*/React.createElement("div", {
     className: "text-center lg:text-left"
-  }, /*#__PURE__*/React.createElement(Reveal, null, /*#__PURE__*/React.createElement(Eyebrow, null, t.heroBadge)), /*#__PURE__*/React.createElement(Reveal, {
+  }, /*#__PURE__*/React.createElement(Reveal, null, /*#__PURE__*/React.createElement(Eyebrow, { tone: "blueRed" }, t.heroBadge)), /*#__PURE__*/React.createElement(Reveal, {
     delay: 80
   }, /*#__PURE__*/React.createElement("h1", {
-    className: "mt-5 text-[48px] font-extrabold leading-[1.04] tracking-tight text-ink sm:text-[64px] lg:text-[76px] xl:text-[80px]"
+    className: "mt-5 text-[48px] font-extrabold leading-[1.04] tracking-tight text-[#0A2A5E] sm:text-[64px] lg:text-[76px] xl:text-[80px]"
   }, t.heroA, " ", /*#__PURE__*/React.createElement("span", {
-    className: "text-gold"
+    className: "text-[#E11D2E]"
   }, t.heroB))), /*#__PURE__*/React.createElement(Reveal, {
     delay: 160
   }, /*#__PURE__*/React.createElement("p", {
-    className: "mx-auto mt-5 max-w-[580px] text-[16.5px] leading-relaxed text-slate2 sm:text-lg lg:mx-0"
+    className: "mx-auto mt-5 max-w-[580px] text-[16.5px] leading-relaxed text-[#3D5A78] sm:text-lg lg:mx-0"
   }, t.heroSub)), /*#__PURE__*/React.createElement(Reveal, {
     delay: 240
   }, /*#__PURE__*/React.createElement("div", {
@@ -603,14 +605,14 @@ function App() {
     href: waText(bn ? "আসসালামু আলাইকুম, আমি ভিসার যোগ্যতা যাচাই করতে চাই।" : "Hello, I would like to check my visa eligibility."),
     target: "_blank",
     rel: "noreferrer",
-    className: "inline-flex min-h-[56px] items-center justify-center rounded-full bg-ink px-8 text-base font-semibold text-white shadow-soft transition hover:bg-golddeep"
+    className: "inline-flex min-h-[56px] items-center justify-center rounded-full bg-gradient-to-r from-[#E11D2E] to-[#B91C1C] px-8 text-base font-semibold text-white shadow-[0_16px_32px_-14px_rgba(225,29,46,.65)] transition hover:from-[#C8102E] hover:to-[#991B1B]"
   }, t.check), /*#__PURE__*/React.createElement("a", {
     href: WA,
     target: "_blank",
     rel: "noreferrer",
-    className: "inline-flex min-h-[56px] items-center justify-center gap-3 rounded-full border border-cream bg-white py-2 pl-2 pr-6 text-left shadow-card transition hover:shadow-soft sm:justify-start"
+    className: "inline-flex min-h-[56px] items-center justify-center gap-3 rounded-full border border-[#CFE3FF] bg-white py-2 pl-2 pr-6 text-left shadow-card transition hover:border-red-200 hover:shadow-soft sm:justify-start"
   }, /*#__PURE__*/React.createElement("span", {
-    className: "grid h-11 w-11 shrink-0 place-items-center rounded-full bg-gradient-to-br from-[#E3B341] to-gold font-extrabold text-white"
+    className: "grid h-11 w-11 shrink-0 place-items-center rounded-full bg-gradient-to-br from-[#2563EB] to-[#0A2A5E] font-extrabold text-white"
   }, "KH"), /*#__PURE__*/React.createElement("span", null, /*#__PURE__*/React.createElement("span", {
     className: "block text-[15px] font-bold leading-tight text-navy"
   }, t.chat), /*#__PURE__*/React.createElement("span", {
@@ -619,13 +621,13 @@ function App() {
     className: "h-2 w-2 rounded-full bg-green-500"
   }), t.available)))))), /*#__PURE__*/React.createElement(Reveal, {
     delay: 140,
-    className: "relative mx-auto w-full max-w-[620px] lg:max-w-none"
+    className: "relative mx-auto w-full max-w-[320px] sm:max-w-[420px] lg:max-w-[450px]"
   }, /*#__PURE__*/React.createElement("span", {
     "aria-hidden": "true",
-    className: "absolute -right-5 -top-5 h-36 w-36 rounded-full border-[14px] border-gold/25 sm:h-44 sm:w-44"
+    className: "absolute -right-3 -top-3 h-24 w-24 rounded-full border-[11px] border-[#93C5FD]/60 sm:h-32 sm:w-32 sm:border-[13px]"
   }), /*#__PURE__*/React.createElement("span", {
     "aria-hidden": "true",
-    className: "absolute -bottom-6 -left-6 h-28 w-28 rounded-full bg-gold/15 blur-xl"
+    className: "absolute -bottom-5 -left-5 h-24 w-24 rounded-full bg-[#FCA5A5]/35 blur-xl"
   }), /*#__PURE__*/React.createElement("img", {
     src: IMG['hero-landmarks.png'],
     alt: bn ? "বিশ্বের বিখ্যাত ল্যান্ডমার্ক — টাওয়ার ব্রিজ, ক্রাইস্ট দ্য রিডিমার, সিডনি অপেরা হাউস ও লাল ট্রাম" : "World landmarks collage — Tower Bridge, Christ the Redeemer, Sydney Opera House and a red tram",
@@ -634,14 +636,14 @@ function App() {
     style: { filter: 'drop-shadow(0 28px 34px rgba(18,38,58,.16))' },
     className: "relative h-auto w-full select-none"
   }), /*#__PURE__*/React.createElement("span", {
-    className: "absolute -bottom-4 left-4 inline-flex items-center gap-2 rounded-full bg-white px-4 py-2.5 text-sm font-bold text-navy shadow-card sm:left-6"
+    className: "absolute -bottom-4 left-2 inline-flex items-center gap-2 rounded-full border border-[#CFE3FF] bg-white px-4 py-2.5 text-sm font-bold text-[#0A2A5E] shadow-card sm:left-4"
   }, /*#__PURE__*/React.createElement("span", {
-    className: "text-gold"
+    className: "text-[#E11D2E]"
   }, /*#__PURE__*/React.createElement(Icon, {
     d: P.globe,
     size: 18
   })), t.heroChip))), /*#__PURE__*/React.createElement("div", {
-    className: "mt-14 grid grid-cols-2 gap-4 text-left lg:mt-16 lg:grid-cols-4"
+    className: "mt-12 grid grid-cols-2 gap-4 text-left lg:mt-14 lg:grid-cols-4"
   }, t.stats.map((s, i) => /*#__PURE__*/React.createElement(Reveal, {
     key: i,
     delay: i * 90
