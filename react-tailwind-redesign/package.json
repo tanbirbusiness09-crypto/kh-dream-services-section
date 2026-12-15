@@ -2,7 +2,7 @@
   "name": "kh-dream-react-tailwind",
   "private": true,
   "type": "module",
-  "version": "2.0.0",
+  "version": "2.1.0",
   "scripts": {
     "dev": "vite",
     "build": "vite build",
@@ -11,7 +11,8 @@
   "dependencies": {
     "react": "^19.2.0",
     "react-dom": "^19.2.0",
-    "lucide-react": "^0.468.0"
+    "lucide-react": "^0.468.0",
+    "framer-motion": "^12.0.0"
   },
   "devDependencies": {
     "@tailwindcss/vite": "^4.1.0",
