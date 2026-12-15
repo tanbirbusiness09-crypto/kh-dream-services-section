@@ -1,3 +1,5 @@
-# KH Dream Services Ltd — Header Section
+# KH DREAM SERVICES LTD
 
-Main header and hero section demo for KH Dream Services Ltd (corporate travel, visa and business setup). Statistics and partner logos are placeholders to be customized.
+Visa and travel services page built with React, Tailwind CSS and JavaScript.
+
+Live: https://kh-dream-services-section-git.vercel.app
