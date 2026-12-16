@@ -984,18 +984,18 @@ function App() {
     size: 19,
     sw: 2.2
   }))), destOpen && /*#__PURE__*/React.createElement("div", {
-    className: "absolute left-1/2 top-[calc(100%+8px)] w-[min(420px,calc(100vw-32px))] -translate-x-1/2 overflow-hidden rounded-[18px] border border-[#E8E8E8] bg-white text-left shadow-soft"
+    className: "absolute left-1/2 top-[calc(100%+8px)] flex max-h-[240px] w-[min(360px,90vw)] -translate-x-1/2 flex-col overflow-hidden rounded-[18px] border border-[#E8E8E8] bg-white text-left shadow-soft sm:max-h-[260px]"
   }, /*#__PURE__*/React.createElement("input", {
     type: "text",
     value: destQuery,
     onChange: e => setDestQuery(e.target.value),
     placeholder: t.searchCountry,
     "aria-label": t.searchCountry,
-    className: "w-full border-b border-[#EFEFEF] px-4 py-2.5 text-[13.5px] text-navy outline-none placeholder:text-slate-400"
+    className: "w-full shrink-0 border-b border-[#EFEFEF] px-4 py-2.5 text-[13.5px] text-navy outline-none placeholder:text-slate-400"
   }), /*#__PURE__*/React.createElement("ul", {
     role: "listbox",
     "aria-label": t.countryLabel,
-    className: "country-scroll max-h-[280px] overflow-y-auto py-1.5"
+    className: "country-scroll min-h-0 flex-1 overflow-y-auto py-1.5"
   }, DEST.filter(d => (d[0] + " " + d[1]).toLowerCase().includes(destQuery.trim().toLowerCase())).map(([en, bnName, img, alt, badge, code]) => /*#__PURE__*/React.createElement("li", {
     key: en
   }, /*#__PURE__*/React.createElement("button", {
@@ -1003,7 +1003,7 @@ function App() {
     role: "option",
     "aria-selected": selected === en,
     onClick: () => pickCountry(en),
-    className: "flex h-[34px] w-full items-center gap-2.5 px-4 text-left text-[13.5px] transition-colors hover:bg-[#FFF1F2] " + (selected === en ? "bg-[#FFF1F2] font-bold text-[#161616]" : "text-navy")
+    className: "flex h-[34px] min-h-[34px] w-full shrink-0 items-center gap-2.5 px-4 text-left text-[14px] transition-colors hover:bg-[#FFF1F2] " + (selected === en ? "bg-[#FFF1F2] font-bold text-[#161616]" : "text-navy")
   }, /*#__PURE__*/React.createElement(Flag, {
     code: code,
     small: true
