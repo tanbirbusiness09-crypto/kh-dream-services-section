@@ -48,6 +48,17 @@ tailwind.config = { theme: { extend: {
     .banner-plane{display:none}
   }
   @media (max-width:640px){.banner-title{font-size:42px}.banner-scene-space{height:118px}}
+  /* Mobile: stack the landmark scene in its own band below the buttons so the
+     plane and every landmark stay visible with no overlap. The image height =
+     scene band (186) + search margin (8) + search pill (54) + bottom padding,
+     so its top edge sits exactly where the buttons end. object-position 100%
+     keeps the right-hand end of the panorama (pyramid + pagoda) in frame while
+     the taller band widens the visible slice back to the Eiffel Tower/plane. */
+  @media (max-width:767px){
+    .banner-scene-space{height:186px}
+    .banner-img{height:280px;object-position:100% 100%;-webkit-mask-image:linear-gradient(180deg,transparent 0,#000 24px);mask-image:linear-gradient(180deg,transparent 0,#000 24px)}
+  }
+  @media (max-width:639px){.banner-img{height:272px}}
   .dest-glass{position:absolute;inset:0;overflow:hidden;pointer-events:none}
   .dest-glass::before{content:'';position:absolute;left:-90px;top:-120px;width:420px;height:420px;border-radius:999px;background:rgba(255,255,255,.55);filter:blur(46px)}
   .dest-glass::after{content:'';position:absolute;right:-70px;bottom:-150px;width:460px;height:460px;border-radius:999px;background:rgba(125,190,255,.45);filter:blur(52px)}
@@ -72,7 +83,7 @@ tailwind.config = { theme: { extend: {
   @media (max-width:639px){.tilt-stack{width:132px;height:150px}.tilt-card{width:108px;height:130px}.dest-collage{width:138px}.dest-head{row-gap:16px}.dest-title{font-size:36px}}
   .flag-chip.flag-md{width:36px;height:24px;border-radius:4px}
   .flag-chip.flag-sm{width:26px;height:18px;border-radius:3px}
-  @media (max-width:640px){.flag-chip.flag-md{width:32px;height:22px}}
+  @media (max-width:640px){.flag-chip.flag-md{width:28px;height:19px}}
   .detail-in{animation:detailIn .45s cubic-bezier(.22,.8,.3,1)}
   @keyframes detailIn{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
   @media (prefers-reduced-motion:reduce){.detail-in{animation:none}}
@@ -957,11 +968,11 @@ function App() {
         className: "fixed inset-0 z-20 cursor-default bg-transparent"
       }),
       h("div", { className: "anim-up d5 relative z-30 mx-auto mt-2 w-full max-w-[640px] lg:mt-10" },
-        h("div", { className: "flex items-center gap-1.5 rounded-[26px] border border-white bg-white py-1.5 pl-2.5 pr-1.5 sm:gap-3.5 sm:pl-4 shadow-[0_24px_55px_-18px_rgba(2,24,78,.55)] sm:rounded-full" },
+        h("div", { className: "flex items-center gap-1 rounded-[26px] border border-white bg-white py-1.5 pl-2 pr-1 sm:gap-3.5 sm:pl-4 sm:pr-1.5 shadow-[0_24px_55px_-18px_rgba(2,24,78,.55)] sm:rounded-full" },
           h(Flag, { code: "sa", medium: true }),
           h("span", { className: "shrink-0 leading-tight" },
             h("span", { className: "block text-[9.5px] font-bold text-[#E11D2E] sm:text-[10px]" }, t.residentIn),
-            h("span", { className: "block whitespace-nowrap text-[11.5px] font-extrabold text-[#161616] sm:text-[14.5px]" }, t.saudiArabia)),
+            h("span", { className: "block whitespace-nowrap text-[10.5px] font-extrabold text-[#161616] sm:text-[14.5px]" }, t.saudiArabia)),
           h("span", { "aria-hidden": "true", className: "hidden shrink-0 text-slate-300 min-[640px]:block" }, h(Icon, { d: P.chev, size: 15 })),
           h("span", { "aria-hidden": "true", className: "h-7 w-px shrink-0 bg-slate-200" }),
           h("span", { "aria-hidden": "true", className: "hidden shrink-0 text-[#E11D2E] min-[520px]:block" }, h(Icon, { d: P.globe, size: 20, sw: 1.6 })),
@@ -974,7 +985,7 @@ function App() {
           },
             h("span", { className: "min-w-0 leading-tight" },
               h("span", { className: "block text-[9.5px] font-bold text-[#E11D2E] sm:text-[10px]" }, t.countryLabel),
-              h("span", { className: "block truncate text-[12.5px] sm:text-[14.5px] " + (selectedDest ? "font-extrabold text-[#161616]" : "text-slate-400") },
+              h("span", { className: "block truncate text-[11.5px] sm:text-[14.5px] " + (selectedDest ? "font-extrabold text-[#161616]" : "text-slate-400") },
                 selectedDest ? (bn ? selectedDest[1] : selectedDest[0]) : t.selectCountry)),
             h("span", { className: "shrink-0 text-slate-400 transition-transform duration-200 " + (destOpen ? "rotate-180" : "") },
               h(Icon, { d: P.chev, size: 15 }))),
@@ -982,7 +993,7 @@ function App() {
             type: "button",
             onClick: () => selectedDest ? openDetail(selectedDest[0]) : setDestOpen(!destOpen),
             "aria-label": bn ? "খুঁজুন" : "Search",
-            className: "btn-lift inline-flex h-[40px] shrink-0 items-center gap-1.5 rounded-full bg-[#E11D2E] px-3 text-[13px] sm:gap-2 sm:px-6 font-extrabold text-white shadow-[0_12px_26px_-10px_rgba(225,29,46,.65)] hover:bg-[#C8102E] sm:text-[15px]"
+            className: "btn-lift inline-flex h-[40px] shrink-0 items-center gap-1 rounded-full bg-[#E11D2E] px-2.5 text-[12.5px] sm:gap-2 sm:px-6 font-extrabold text-white shadow-[0_12px_26px_-10px_rgba(225,29,46,.65)] hover:bg-[#C8102E] sm:text-[15px]"
           }, h(Icon, { d: P.search, size: 17, sw: 2.4 }), bn ? "খুঁজুন" : "Search")),
         destOpen && h("div", {
           className: "dropdown-in absolute left-1/2 top-[calc(100%+8px)] flex max-h-[240px] w-[min(360px,90vw)] -translate-x-1/2 flex-col overflow-hidden rounded-[18px] border border-[#E8E8E8] bg-white text-left shadow-soft sm:max-h-[260px]"
@@ -1012,7 +1023,7 @@ function App() {
   }, React.createElement("p", {
     className: "anim-up text-[12px] font-extrabold uppercase tracking-[.22em] text-[#E11D2E]"
   }, bn ? "ফিচার্ড গন্তব্য" : "Featured Destinations"), React.createElement("div", {
-    className: "mt-4 flex flex-wrap gap-2.5",
+    className: "mt-4 flex flex-wrap gap-2 sm:gap-2.5",
     role: "group",
     "aria-label": bn ? "অঞ্চল অনুযায়ী ফিল্টার" : "Filter by region"
   }, REGIONS.map(([key, enLabel, bnLabel], i) => React.createElement("button", {
@@ -1021,7 +1032,7 @@ function App() {
     onClick: () => pickRegion(key),
     "aria-pressed": region === key,
     style: { animationDelay: (i * 70) + "ms" },
-    className: "filter-chip min-h-[44px] rounded-full px-5 py-2.5 text-[14.5px] font-bold " + (region === key ? "on bg-[#0B2A5B] text-white shadow-[0_16px_30px_-14px_rgba(11,42,91,.7)]" : "border border-[#DCEBFF] bg-white text-[#12263A]")
+    className: "filter-chip min-h-[44px] rounded-full px-4 py-2.5 text-[13.5px] font-bold sm:px-5 sm:text-[14.5px] " + (region === key ? "on bg-[#0B2A5B] text-white shadow-[0_16px_30px_-14px_rgba(11,42,91,.7)]" : "border border-[#DCEBFF] bg-white text-[#12263A]")
   }, bn ? bnLabel : enLabel))), React.createElement("div", {
     key: region + "-" + safePage,
     className: "mt-7 grid grid-cols-2 gap-x-4 gap-y-9 sm:gap-x-5 sm:gap-y-11 lg:grid-cols-4 lg:gap-x-6 lg:gap-y-12"
