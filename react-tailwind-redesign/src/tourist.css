@@ -88,3 +88,17 @@
 @media(max-width:850px){.tourist-package-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:25px 15px}.tourist-destination-image{border-radius:16px}.tourist-destination-title{font-size:16px;gap:8px}.tourist-destination-title img{width:27px;height:20px}}
 @media(max-width:580px){.tourist-below{padding:42px 16px 85px}.tourist-package-grid{grid-template-columns:repeat(2,minmax(0,1fr));column-gap:12px;row-gap:23px}.tourist-destination-image{border-radius:14px;aspect-ratio:1.15/1}.tourist-destination-label{top:8px;left:8px;padding:6px 8px;font-size:9px;gap:5px;border-radius:8px}.tourist-destination-label>span{font-size:13px}.tourist-destination-title{font-size:13px;padding-top:12px;gap:7px}.tourist-destination-title img{width:24px;height:18px}.tourist-consultation-pill{bottom:15px;font-size:11px;padding:7px 16px 7px 7px;border-width:5px}.tourist-consultation-pill svg{width:32px;height:32px;padding:7px}}
 @media(prefers-reduced-motion:reduce){.tourist-destination-image>img,.tourist-photo-overlay{transition:none!important}}
+
+/* Country directory: page length 20, four-column photo grid, numbered pagination */
+.tourist-results-summary{display:flex;align-items:center;justify-content:space-between;gap:16px;margin:-5px 0 20px;color:#8190a7;font-size:12px}
+.tourist-results-summary strong{color:#243d77;font-weight:900}
+.tourist-pagination{display:flex;justify-content:center;align-items:center;gap:9px;flex-wrap:wrap;margin-top:44px}
+.tourist-pagination button{min-width:43px;height:43px;border:1px solid #dce4f1;border-radius:11px;background:#fff;color:#284577;font-size:12px;font-weight:850;transition:background .2s,color .2s,border-color .2s}
+.tourist-pagination button.active{background:#243e83;color:#fff;border-color:#243e83;box-shadow:0 8px 17px #2a44862d}
+.tourist-pagination button:not(:disabled):hover{border-color:#df2849}
+.tourist-pagination .tourist-page-nav{min-width:102px;padding:0 13px}
+.tourist-pagination button:disabled{opacity:.35;cursor:not-allowed}
+.tourist-package-grid{align-items:start}
+.tourist-destination-image{background:#ecf2fb}
+.tourist-destination-title strong{overflow:hidden;text-overflow:ellipsis}
+@media(max-width:580px){.tourist-pagination{margin-top:30px;gap:5px}.tourist-pagination button{min-width:37px;height:38px;border-radius:8px;font-size:11px}.tourist-pagination .tourist-page-nav{min-width:90px;padding:0 8px}.tourist-results-summary{font-size:10px}}
