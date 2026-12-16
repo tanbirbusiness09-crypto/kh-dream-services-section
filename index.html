@@ -28,6 +28,34 @@ tailwind.config = { theme: { extend: {
   @media (prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none;transition:none} html{scroll-behavior:auto}}
   .hero-wash{background:radial-gradient(720px 420px at 10% 6%,rgba(147,197,253,.45),transparent 62%),radial-gradient(640px 420px at 90% 10%,rgba(252,165,165,.32),transparent 62%),linear-gradient(180deg,#EAF3FF 0%,#F4F9FF 55%,#E1EEFF 100%)}
   .dest-section{background:linear-gradient(180deg,#FFFFFF 0%,#FEFEFD 60%,#FFFFFF 100%)}
+
+  .dest-section{background:#FFFFFF}
+  .dest-wrap{width:100%;max-width:1600px;margin-left:auto;margin-right:auto;padding-left:16px;padding-right:16px;box-sizing:border-box}
+  @media (min-width:768px){.dest-wrap{padding-left:32px;padding-right:32px}}
+  .dest-header{position:relative;background:radial-gradient(760px 360px at 10% -10%,rgba(255,255,255,.95),transparent 60%),radial-gradient(820px 420px at 92% 0%,rgba(147,197,253,.60),transparent 62%),radial-gradient(560px 320px at 50% 118%,rgba(191,219,254,.75),transparent 65%),radial-gradient(420px 260px at 96% 108%,rgba(225,29,46,.10),transparent 65%),linear-gradient(180deg,#D7EAFF 0%,#EAF4FF 48%,#DCEEFF 100%)}
+  .dest-glass{position:absolute;inset:0;overflow:hidden;pointer-events:none}
+  .dest-glass::before{content:'';position:absolute;left:-90px;top:-120px;width:420px;height:420px;border-radius:999px;background:rgba(255,255,255,.55);filter:blur(46px)}
+  .dest-glass::after{content:'';position:absolute;right:-70px;bottom:-150px;width:460px;height:460px;border-radius:999px;background:rgba(125,190,255,.45);filter:blur(52px)}
+  .dest-glass i{position:absolute;border-radius:999px;background:rgba(255,255,255,.38);border:1px solid rgba(255,255,255,.65);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
+  .dest-head{display:grid;grid-template-columns:1fr 1fr;align-items:center;column-gap:10px;row-gap:24px}
+  .dest-head-center{grid-column:1/-1;order:-1}
+  @media (min-width:1024px){.dest-head{grid-template-columns:290px minmax(0,1fr) 320px;column-gap:24px}.dest-head-center{grid-column:auto;order:0}}
+  @media (min-width:1440px){.dest-head{grid-template-columns:320px minmax(0,1fr) 350px;column-gap:32px}}
+  .tilt-stack{position:relative;width:158px;height:182px;margin:0 auto}
+  .tilt-card{position:absolute;width:130px;height:158px;border:4px solid #fff;border-radius:16px;overflow:hidden;box-shadow:0 22px 42px -16px rgba(11,79,190,.48);background:#DBEAFE}
+  .tilt-card img{width:100%;height:100%;object-fit:cover;display:block}
+  .tilt-back{right:0;top:0;transform:rotate(7deg)}
+  .tilt-front{left:0;bottom:0;z-index:2;transform:rotate(-4deg);transition:transform .35s ease}
+  .tilt-stack:hover .tilt-front{transform:rotate(-1.5deg) translateY(-3px)}
+  .tilt-label{position:absolute;left:0;right:0;bottom:0;padding:22px 10px 8px;text-align:right;color:#fff;font-weight:800;font-size:12.5px;text-shadow:0 2px 8px rgba(0,0,0,.55);background:linear-gradient(180deg,transparent,rgba(4,24,54,.55))}
+  @media (min-width:640px){.tilt-stack{width:196px;height:226px}.tilt-card{width:164px;height:198px}.tilt-label{font-size:14px}}
+  @media (min-width:1024px){.tilt-stack{width:252px;height:288px}.tilt-card{width:212px;height:256px;border-width:5px;border-radius:18px}.tilt-label{font-size:15px;padding:26px 12px 10px}}
+  .dest-collage{width:172px;max-width:100%;height:auto;display:block;margin:0 auto;filter:drop-shadow(0 22px 30px rgba(11,79,190,.28))}
+  @media (min-width:640px){.dest-collage{width:220px}}
+  @media (min-width:1024px){.dest-collage{width:320px}}
+  @media (min-width:1440px){.dest-collage{width:350px}}
+  .dest-pill-wrap{margin-bottom:-36px}
+  .dest-title{font-size:clamp(38px,3.4vw,58px)}
   .dest .flag-chip{width:22px;height:22px;box-shadow:0 0 0 1px rgba(20,20,20,.08),0 2px 6px rgba(20,20,20,.18)}
   @media (max-width:640px){.dest .flag-chip{width:20px;height:20px}}
   .dest img{transition:transform .5s ease}
@@ -207,10 +235,10 @@ const T = {
     available: "Available now",
     stats: [["Customer reviews"], ["Years of experience"], ["Countries covered"], ["Happy clients"]],
     placeholder: "placeholder",
-    destBadge: "Popular Visa Destinations from Saudi Arabia",
+    destBadge: "Featured Countries",
     destA: "Choose Your",
     destB: "Destination",
-    destSub: "Discover the destinations our clients ask about most. Wherever you are in the Kingdom — Riyadh, Jeddah, Makkah, Madinah or beyond — our team is ready to guide your application.",
+    destSub: "Explore the countries we can help you apply for. Whether you are in Riyadh, Jeddah, Makkah, Madinah, Dammam or anywhere else in the Kingdom, our team will guide your application step by step.",
     exploreMore: "Explore More Countries",
     prev: "Previous",
     next: "Next",
@@ -290,10 +318,10 @@ const T = {
     available: "এখন অনলাইনে আছেন",
     stats: [["কাস্টমার রিভিউ"], ["বছরের অভিজ্ঞতা"], ["কভার করা দেশ"], ["সন্তুষ্ট ক্লায়েন্ট"]],
     placeholder: "প্লেসহোল্ডার",
-    destBadge: "সৌদি আরব থেকে জনপ্রিয় ভিসা গন্তব্য",
+    destBadge: "ফিচার্ড দেশসমূহ",
     destA: "আপনার",
     destB: "গন্তব্য বেছে নিন",
-    destSub: "আমাদের ক্লায়েন্টরা সবচেয়ে বেশি যেসব দেশের কথা জানতে চান সেগুলো দেখুন। রিয়াদ, জেদ্দা, মক্কা, মদিনা — যেখানেই থাকুন, আমাদের টিম আপনার আবেদনে গাইড করতে প্রস্তুত।",
+    destSub: "যেসব দেশের ভিসার জন্য আমরা সাহায্য করতে পারি সেগুলো দেখুন। রিয়াদ, জেদ্দা, মক্কা, মদিনা, দাম্মাম — রাজ্যের যেখানেই থাকুন, আমাদের টিম ধাপে ধাপে আপনার আবেদনে গাইড করবে।",
     exploreMore: "আরও দেশ দেখুন",
     prev: "আগের",
     next: "পরের",
@@ -699,30 +727,65 @@ function App() {
   }, React.createElement(HeaderHero, { t: t, bn: bn, setLang: setLang, menu: menu, setMenu: setMenu }), React.createElement("section", {
     id: "countries",
     className: "dest-section"
-  }, /*#__PURE__*/React.createElement("div", {
-    className: "mx-auto max-w-[1400px] px-4 pb-28 pt-14 sm:px-6 sm:pb-32 sm:pt-20"
-  }, /*#__PURE__*/React.createElement(Reveal, {
-    className: "text-center"
-  }, /*#__PURE__*/React.createElement("span", {
-    className: "inline-flex items-center gap-2 rounded-full border border-red-200 bg-red-50 px-4 py-1.5 text-[13px] font-semibold text-[#C8102E]"
+  }, React.createElement("div", {
+    className: "dest-header"
+  }, React.createElement("div", {
+    className: "dest-glass",
+    "aria-hidden": "true"
+  }, React.createElement("i", {
+    style: { left: "38%", top: "18px", width: "120px", height: "120px" }
+  }), React.createElement("i", {
+    style: { left: "6%", bottom: "34px", width: "72px", height: "72px" }
+  }), React.createElement("i", {
+    style: { right: "30%", bottom: "22px", width: "54px", height: "54px" }
+  })), React.createElement("div", {
+    className: "dest-wrap relative pt-12 sm:pt-16"
+  }, React.createElement("div", {
+    className: "dest-head"
+  }, React.createElement("div", {
+    className: "tilt-stack"
+  }, React.createElement("div", {
+    className: "tilt-card tilt-back",
+    "aria-hidden": "true"
+  }, React.createElement("img", {
+    src: IMG["turkey.jpg"],
+    alt: "",
+    loading: "lazy"
+  })), React.createElement("div", {
+    className: "tilt-card tilt-front"
+  }, React.createElement("img", {
+    src: IMG["usa.jpg"],
+    alt: bn ? "সান ফ্রান্সিসকোর গোল্ডেন গেট ব্রিজ" : "Golden Gate Bridge, San Francisco",
+    loading: "lazy"
+  }), React.createElement("span", {
+    className: "tilt-label"
+  }, bn ? "যুক্তরাষ্ট্র" : "United States"))), React.createElement(Reveal, {
+    className: "dest-head-center text-center"
+  }, React.createElement("span", {
+    className: "inline-flex items-center gap-2 rounded-full border border-white/90 bg-white/60 px-4 py-1.5 text-[13px] font-bold text-[#C8102E] shadow-[0_10px_26px_-14px_rgba(11,79,190,.55)] backdrop-blur-md"
   }, React.createElement("span", {
     className: "h-2 w-2 rounded-full bg-[#E11D2E]"
-  }), t.destBadge), /*#__PURE__*/React.createElement("h2", {
-    className: "mt-5 text-[38px] font-extrabold leading-tight tracking-tight text-[#161616] sm:text-5xl"
-  }, t.destA, " ", /*#__PURE__*/React.createElement("span", {
+  }), t.destBadge), React.createElement("h2", {
+    className: "dest-title mt-5 font-extrabold leading-[1.08] tracking-tight text-[#101828]"
+  }, t.destA, " ", React.createElement("span", {
     className: "text-[#E11D2E]"
-  }, t.destB)), /*#__PURE__*/React.createElement("p", {
-    className: "mx-auto mt-4 max-w-[720px] leading-relaxed text-slate2"
-  }, t.destSub)), destOpen && /*#__PURE__*/React.createElement("button", {
+  }, t.destB)), React.createElement("p", {
+    className: "mx-auto mt-4 max-w-[680px] text-[15.5px] leading-relaxed text-[#475569] sm:text-base"
+  }, t.destSub)), React.createElement("div", null, React.createElement("img", {
+    src: IMG["hero-landmarks.png"],
+    alt: bn ? "বিশ্বের বিখ্যাত ল্যান্ডমার্কের কোলাজ" : "Collage of famous world landmarks",
+    loading: "lazy",
+    className: "dest-collage"
+  }))), destOpen && /*#__PURE__*/React.createElement("button", {
     type: "button",
     "aria-hidden": "true",
     tabIndex: -1,
     onClick: () => setDestOpen(false),
     className: "fixed inset-0 z-20 cursor-default bg-transparent"
   }), /*#__PURE__*/React.createElement("div", {
-    className: "relative z-30 mx-auto mt-9 w-full"
+    className: "dest-pill-wrap relative z-30 mx-auto mt-9 w-full max-w-[880px] sm:mt-11"
   }, /*#__PURE__*/React.createElement("div", {
-    className: "flex items-center gap-3 rounded-full bg-white p-2 pl-3 shadow-[0_18px_45px_-18px_rgba(18,38,58,.28)] sm:gap-5 sm:pl-4"
+    className: "flex items-center gap-3 rounded-full border border-white bg-white p-2 pl-3 shadow-[0_24px_55px_-20px_rgba(11,79,190,.45)] sm:gap-5 sm:pl-4"
   }, /*#__PURE__*/React.createElement(Flag, {
     code: "sa",
     large: true
@@ -804,9 +867,11 @@ function App() {
     code: code
   }), /*#__PURE__*/React.createElement("span", {
     className: "truncate"
-  }, bn ? bnName : en))))))), /*#__PURE__*/React.createElement("div", {
+  }, bn ? bnName : en))))))))), React.createElement("div", {
+    className: "dest-wrap pb-28 pt-[80px] sm:pb-32 sm:pt-[86px]"
+  }, React.createElement("div", {
     ref: destRef,
-    className: "mt-12 grid scroll-mt-24 grid-cols-2 gap-x-3 gap-y-8 sm:gap-x-5 sm:gap-y-10 lg:grid-cols-4"
+    className: "grid scroll-mt-24 grid-cols-2 gap-x-4 gap-y-9 sm:gap-x-5 sm:gap-y-11 lg:grid-cols-4 lg:gap-x-6 lg:gap-y-12"
   }, pageDest.map(([en, bnName, img, alt, badge, code, pos]) => /*#__PURE__*/React.createElement("a", {
     key: destPage + "-" + en,
     href: waText((bn ? "আসসালামু আলাইকুম, আমি " : "Hello, I need help with a visa for ") + (bn ? bnName : en) + (bn ? " ভিসা নিয়ে সাহায্য চাই।" : ".")),
