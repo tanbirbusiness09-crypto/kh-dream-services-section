@@ -54,7 +54,13 @@ tailwind.config = { theme: { extend: {
   @media (min-width:640px){.dest-collage{width:220px}}
   @media (min-width:1024px){.dest-collage{width:320px}}
   @media (min-width:1440px){.dest-collage{width:350px}}
-  .dest-pill-wrap{margin-bottom:-36px}
+  .dest-pill-wrap{margin-bottom:-18px}
+  .flag-chip.flag-md{width:42px;height:42px}
+  .flag-chip.flag-sm{width:22px;height:22px}
+  @media (max-width:640px){.flag-chip.flag-md{width:38px;height:38px}}
+  .detail-in{animation:detailIn .45s cubic-bezier(.22,.8,.3,1)}
+  @keyframes detailIn{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
+  @media (prefers-reduced-motion:reduce){.detail-in{animation:none}}
   .dest-title{font-size:clamp(38px,3.4vw,58px)}
   .dest .flag-chip{width:22px;height:22px;box-shadow:0 0 0 1px rgba(20,20,20,.08),0 2px 6px rgba(20,20,20,.18)}
   @media (max-width:640px){.dest .flag-chip{width:20px;height:20px}}
@@ -141,7 +147,9 @@ const P = {
   flame: "M12 22c4 0 7-2.7 7-6.5 0-3-2-5.4-3.5-7C14 6.8 13 5 13 2c-3 2-5 4.6-5 8-1-.7-1.7-1.6-2-3-1.2 1.4-2 3.2-2 5.5C4 18.3 7.6 22 12 22z",
   trend: "M3 17l6-6 4 4 8-8M15 7h6v6",
   search: "M11 19a8 8 0 1 0 0-16 8 8 0 0 0 0 16zM21 21l-4.3-4.3",
-  book: "M4 19.5A2.5 2.5 0 0 1 6.5 17H20V2H6.5A2.5 2.5 0 0 0 4 4.5zM4 19.5A2.5 2.5 0 0 0 6.5 22H20v-5"
+  book: "M4 19.5A2.5 2.5 0 0 1 6.5 17H20V2H6.5A2.5 2.5 0 0 0 4 4.5zM4 19.5A2.5 2.5 0 0 0 6.5 22H20v-5",
+  check: "M20 6L9 17l-5-5",
+  arrowL: "M19 12H5M11 18l-6-6 6-6"
 };
 function WhatsAppIcon({
   size = 22
@@ -444,7 +452,7 @@ function Stat({
     className: "text-[11px] uppercase tracking-wide text-[#C8102E]"
   }, "(", placeholder, ")")));
 }
-function Flag({ code, large = false }) {
+function Flag({ code, large = false, medium = false, small = false }) {
   const h = React.createElement;
   let k = 0;
   const R = (x, y, w, hh, f) => h('rect', { key: k++, x: x, y: y, width: w, height: hh, fill: f });
@@ -533,7 +541,7 @@ function Flag({ code, large = false }) {
     tw: [R(0,0,36,24,'#FE0000'), R(0,0,18,12,'#000095'), C(9,6,3.4,'#fff'), C(9,6,1.7,'#000095')]
   };
   F['in'] = F.inn;
-  return h('span', { className: 'flag-chip' + (large ? ' flag-lg' : ''), 'aria-hidden': 'true' },
+  return h('span', { className: 'flag-chip' + (large ? ' flag-lg' : medium ? ' flag-md' : small ? ' flag-sm' : ''), 'aria-hidden': 'true' },
     h('svg', { viewBox: '0 0 36 24', preserveAspectRatio: 'xMidYMid slice' }, F[code] || [R(0,0,36,24,'#C9971F')]));
 }
 
@@ -651,6 +659,126 @@ function HeaderHero({ t, bn, setLang, menu, setMenu }) {
   return h(React.Fragment, null, header, hero);
 }
 
+
+function CountryDetail({ dest, bn, onBack }) {
+  const h = React.createElement;
+  const en = dest[0], bnName = dest[1], img = dest[2], alt = dest[3], badge = dest[4], code = dest[5], pos = dest[6];
+  const name = bn ? bnName : en;
+  const L = bn ? {
+    back: 'সব দেশে ফিরে যান',
+    sub: 'সৌদি আরব থেকে ভিসা সাপোর্ট',
+    trending: 'ট্রেন্ডিং', popular: 'সবচেয়ে জনপ্রিয়',
+    overview: 'সংক্ষিপ্ত বিবরণ',
+    overviewP: 'KH Dream Services Ltd সৌদি নাগরিক ও প্রবাসীদের ' + name + ' ভিসার আবেদন প্রস্তুত করতে সাহায্য করে — শর্ত যাচাই, ফর্ম পূরণ, অ্যাপয়েন্টমেন্ট বুকিং, ফ্লাইট ও হোটেল রিজার্ভেশন এবং কভার লেটারসহ প্রতিটি ধাপে স্পষ্ট গাইডলাইন দেওয়া হয়, যাতে আপনার ফাইলটি সম্পূর্ণ ও গোছানোভাবে জমা পড়ে।',
+    tourist: 'ট্যুরিস্ট ভিসা',
+    touristD: 'ছুটি, ভ্রমণ বা পরিবার-বন্ধুদের কাছে যাওয়ার জন্য — শর্ত, ডকুমেন্ট ও ভ্রমণ পরিকল্পনা সাজাতে সহায়তা।',
+    business: 'বিজনেস ভিসা',
+    businessD: 'মিটিং, কনফারেন্স বা স্বল্পমেয়াদি ব্যবসায়িক সফরের জন্য — আমন্ত্রণপত্রসহ প্রয়োজনীয় কাগজপত্রে গাইডলাইন।',
+    docs: 'সাধারণত যেসব ডকুমেন্ট লাগে',
+    docsNote: 'এটি সাধারণ গাইডলাইন — সঠিক শর্ত আপনার জাতীয়তা ও ভিসার ধরন অনুযায়ী বদলাতে পারে। আপনার ক্ষেত্রে ঠিক কী লাগবে, WhatsApp-এ মেসেজ করলেই আমরা নিশ্চিত করে জানিয়ে দেব।',
+    docItems: ['মেয়াদসহ বৈধ পাসপোর্ট', 'সাম্প্রতিক পাসপোর্ট সাইজের ছবি', 'সৌদি ইকামা / আইডির কপি (প্রবাসীদের জন্য)', 'ব্যাংক স্টেটমেন্ট', 'চাকরি বা ব্যবসার প্রমাণপত্র', 'ভ্রমণ পরিকল্পনা (ফ্লাইট ও হোটেল রিজার্ভেশন)', 'পূরণ করা আবেদন ফর্ম'],
+    process: 'আবেদনের ধাপসমূহ',
+    steps: [
+      ['ফ্রি কনসালটেশন', 'WhatsApp-এ আপনার গন্তব্য ও ভ্রমণের উদ্দেশ্য জানান, আমরা সঠিক পথটি বুঝিয়ে দেব।'],
+      ['ডকুমেন্ট প্রস্তুতি', 'আপনার কাগজপত্র যাচাই করে সম্পূর্ণ ও গোছানো ফাইল তৈরি করা হয়।'],
+      ['আবেদন জমা', 'ফর্ম পূরণ ও আবেদন জমা দেওয়ার কাজটি আমরা যত্নসহকারে সম্পন্ন করি।'],
+      ['অ্যাপয়েন্টমেন্ট', 'প্রয়োজন হলে ভিসা সেন্টারে অ্যাপয়েন্টমেন্ট ও বায়োমেট্রিকের ব্যবস্থা করা হয়।'],
+      ['সিদ্ধান্ত ও পাসপোর্ট', 'সিদ্ধান্ত এলে পাসপোর্ট সংগ্রহের বিষয়ে আমরা আপনাকে জানিয়ে দেব।']
+    ],
+    priceLabel: 'ভিসার দাম',
+    price: 'বর্তমান দাম জানতে WhatsApp-এ যোগাযোগ করুন',
+    priceNote: 'দাম ভিসার ধরন ও আপনার ডকুমেন্ট অনুযায়ী বদলাতে পারে — মেসেজ করলেই সর্বশেষ দাম জানিয়ে দেওয়া হবে।',
+    waBtn: 'WhatsApp-এ চ্যাট করুন',
+    callBtn: 'কল করুন',
+    free: 'প্রথম কনসালটেশন সম্পূর্ণ ফ্রি'
+  } : {
+    back: 'Back to Countries',
+    sub: 'Visa support from Saudi Arabia',
+    trending: 'Trending', popular: 'Most Popular',
+    overview: 'Overview',
+    overviewP: 'KH Dream Services Ltd helps Saudi citizens and residents prepare a complete ' + name + ' visa application — checking the requirements, filling the forms, booking appointments, arranging flight and hotel reservations and drafting cover letters, with clear guidance at every step so your file is submitted complete and organised.',
+    tourist: 'Tourist Visa',
+    touristD: 'For holidays, sightseeing or visiting family and friends — support with requirements, documents and your travel plan.',
+    business: 'Business Visa',
+    businessD: 'For meetings, conferences or a short business trip — guidance on invitation letters and supporting documents.',
+    docs: 'Documents Usually Required',
+    docsNote: 'This is general guidance — exact requirements can vary by your nationality and visa type. Message us on WhatsApp and we will confirm exactly what you need.',
+    docItems: ['Valid passport with sufficient validity', 'Recent passport-size photo', 'Saudi Iqama / ID copy (for residents)', 'Bank statement', 'Employment or business proof', 'Travel plan (flight & hotel reservations)', 'Completed application form'],
+    process: 'How the Process Works',
+    steps: [
+      ['Free Consultation', 'Tell us your destination and purpose on WhatsApp and we will explain the right route.'],
+      ['Document Preparation', 'We check your documents and prepare a complete, organised file.'],
+      ['Application Submission', 'We fill the forms carefully and submit your application.'],
+      ['Appointment', 'If required, we arrange your visa centre appointment and biometrics.'],
+      ['Decision & Passport', 'When the decision arrives, we let you know about passport collection.']
+    ],
+    priceLabel: 'Visa Price',
+    price: 'Contact us on WhatsApp for the current price',
+    priceNote: 'Price can vary by visa type and your documents — message us and we will share the latest price.',
+    waBtn: 'Chat on WhatsApp',
+    callBtn: 'Call',
+    free: 'First consultation is completely free'
+  };
+  const waLink = waText(bn
+    ? 'আসসালামু আলাইকুম, আমি ' + bnName + ' ভিসা নিয়ে সাহায্য চাই। অনুগ্রহ করে বিস্তারিত ও বর্তমান দাম জানাবেন।'
+    : 'Hello, I need help with a ' + en + ' visa. Please share the details and current price.');
+  const heading = txt => h('h3', { className: 'flex items-center gap-2.5 text-[21px] sm:text-[23px] font-extrabold tracking-tight text-[#101828]' },
+    h('span', { className: 'h-6 w-1.5 rounded-full bg-[#E11D2E]', 'aria-hidden': 'true' }), txt);
+  const typeCard = (icon, title, desc, tint, iconColor) => h('div', { className: 'rounded-[18px] border border-[#E8EEF6] bg-white p-5 shadow-card' },
+    h('span', { className: 'grid h-11 w-11 place-items-center rounded-full ' + tint + ' ' + iconColor }, h(Icon, { d: icon, size: 21, sw: 1.9 })),
+    h('h4', { className: 'mt-3.5 text-[17px] font-extrabold text-[#101828]' }, title),
+    h('p', { className: 'mt-1.5 text-[14.5px] leading-relaxed text-[#475569]' }, desc));
+
+  return h('div', { id: 'country-detail', className: 'detail-in mx-auto w-full max-w-[1180px] scroll-mt-6' },
+    h('button', {
+      type: 'button', onClick: onBack,
+      className: 'mb-5 inline-flex items-center gap-2 rounded-full border border-[#E2E8F0] bg-white px-4 py-2 text-[14px] font-bold text-[#12263A] shadow-card transition hover:border-[#E11D2E] hover:text-[#E11D2E]'
+    }, h(Icon, { d: P.arrowL, size: 17, sw: 2.2 }), L.back),
+    h('div', { className: 'relative h-[300px] overflow-hidden rounded-[24px] bg-[#EDEDED] shadow-soft sm:h-[400px]' },
+      h('img', { src: IMG[img], alt: alt, style: { objectPosition: pos || 'center' }, className: 'absolute inset-0 h-full w-full object-cover' }),
+      h('div', { className: 'absolute inset-0 bg-gradient-to-t from-[#041831]/85 via-[#041831]/25 to-transparent', 'aria-hidden': 'true' }),
+      badge && h('span', { className: 'absolute left-4 top-4 inline-flex items-center gap-1.5 rounded-full bg-white px-3 py-1.5 text-xs font-bold leading-none text-[#161616] shadow-[0_8px_20px_-8px_rgba(0,0,0,.45)] sm:left-5 sm:top-5' },
+        h('span', { className: 'text-[#E11D2E]' }, h(Icon, { d: badge === 'trending' ? P.trend : P.flame, size: 13, sw: 2.2 })),
+        badge === 'trending' ? L.trending : L.popular),
+      h('div', { className: 'absolute inset-x-0 bottom-0 flex items-end gap-3.5 p-5 sm:gap-4 sm:p-7' },
+        h(Flag, { code: code, large: true }),
+        h('div', { className: 'min-w-0' },
+          h('h2', { className: 'text-[34px] font-extrabold leading-[1.05] tracking-tight text-white sm:text-[52px]' }, name),
+          h('p', { className: 'mt-1 text-[14px] font-semibold text-white/85 sm:text-[15.5px]' }, L.sub)))),
+    h('div', { className: 'mt-8 grid items-start gap-8 lg:grid-cols-[minmax(0,1fr)_350px] lg:gap-10' },
+      h('aside', { className: 'order-first lg:order-2 lg:sticky lg:top-6' },
+        h('div', { className: 'rounded-[22px] border border-[#DCEBFF] bg-gradient-to-b from-[#EFF6FF] to-white p-6 shadow-card' },
+          h('p', { className: 'text-[12px] font-extrabold uppercase tracking-[.16em] text-[#C8102E]' }, L.priceLabel),
+          h('p', { className: 'mt-2 text-[21px] font-extrabold leading-snug text-[#101828]' }, L.price),
+          h('p', { className: 'mt-2 text-[13.5px] leading-relaxed text-[#475569]' }, L.priceNote),
+          h('a', { href: waLink, target: '_blank', rel: 'noreferrer', className: 'mt-5 flex min-h-[52px] items-center justify-center gap-2.5 rounded-full bg-[#25D366] px-5 text-[15.5px] font-extrabold text-white shadow-[0_14px_28px_-12px_rgba(37,211,102,.7)] transition hover:bg-[#1DA851]' },
+            h(WhatsAppIcon, { size: 22 }), L.waBtn),
+          h('p', { className: 'mt-3 text-center text-[19px] font-extrabold tracking-wide text-[#101828]', dir: 'ltr' }, '0509350461'),
+          h('a', { href: 'tel:+966509350461', className: 'mt-3 flex min-h-[50px] items-center justify-center gap-2.5 rounded-full border-2 border-[#12263A] bg-white px-5 text-[15px] font-extrabold text-[#12263A] transition hover:border-[#E11D2E] hover:text-[#E11D2E]' },
+            h(Icon, { d: P.phone, size: 19, sw: 2 }), L.callBtn + ' ', h('span', { dir: 'ltr' }, '0509350461')),
+          h('p', { className: 'mt-4 flex items-center justify-center gap-1.5 text-center text-[13px] font-semibold text-[#475569]' },
+            h('span', { className: 'text-[#E11D2E]' }, h(Icon, { d: P.check, size: 15, sw: 2.4 })), L.free))),
+      h('div', { className: 'order-2 min-w-0 space-y-10 lg:order-1' },
+        h('section', null, heading(L.overview),
+          h('p', { className: 'mt-3 max-w-[720px] text-[15.5px] leading-relaxed text-[#475569]' }, L.overviewP),
+          h('div', { className: 'mt-5 grid gap-4 sm:grid-cols-2' },
+            typeCard(P.plane, L.tourist, L.touristD, 'bg-[#FFF1F2]', 'text-[#E11D2E]'),
+            typeCard(P.brief, L.business, L.businessD, 'bg-[#EFF6FF]', 'text-[#0B4FBE]'))),
+        h('section', null, heading(L.docs),
+          h('ul', { className: 'mt-4 grid gap-x-6 gap-y-3 sm:grid-cols-2' },
+            L.docItems.map(item => h('li', { key: item, className: 'flex items-start gap-2.5 text-[15px] font-medium leading-snug text-[#12263A]' },
+              h('span', { className: 'mt-0.5 grid h-5 w-5 shrink-0 place-items-center rounded-full bg-[#EFF6FF] text-[#0B4FBE]' },
+                h(Icon, { d: P.check, size: 12, sw: 2.6 })), item))),
+          h('p', { className: 'mt-5 rounded-[16px] border border-[#FDE68A] bg-[#FFFBEB] px-4 py-3.5 text-[13.5px] leading-relaxed text-[#92400E]' }, L.docsNote)),
+        h('section', null, heading(L.process),
+          h('ol', { className: 'mt-4' },
+            L.steps.map(([title, desc], i) => h('li', { key: title, className: 'flex gap-4 border-b border-[#EEF2F7] py-4 last:border-b-0' },
+              h('span', { className: 'grid h-9 w-9 shrink-0 place-items-center rounded-full bg-[#E11D2E] text-[15px] font-extrabold text-white shadow-[0_10px_20px_-10px_rgba(225,29,46,.7)]' }, bn ? '০১২৩৪৫৬৭৮৯'[i + 1] : i + 1),
+              h('span', { className: 'min-w-0' },
+                h('span', { className: 'block text-[16px] font-extrabold text-[#101828]' }, title),
+                h('span', { className: 'mt-0.5 block text-[14.5px] leading-relaxed text-[#475569]' }, desc)))))))));
+}
+
 function App() {
   const [lang, setLang] = useState('en');
   const [menu, setMenu] = useState(false);
@@ -664,6 +792,7 @@ function App() {
   const [destPage, setDestPage] = useState(1);
   const [destOpen, setDestOpen] = useState(false);
   const [selected, setSelected] = useState(null);
+  const [detail, setDetail] = useState(null);
   const [destQuery, setDestQuery] = useState('');
   const destRef = useRef(null);
   const t = T[lang];
@@ -694,19 +823,31 @@ function App() {
   const PER_PAGE = 20;
   const pageCount = Math.ceil(DEST.length / PER_PAGE);
   const pageDest = DEST.slice((destPage - 1) * PER_PAGE, destPage * PER_PAGE);
-  const pickCountry = en => {
+  const scrollToDetail = () => {
+    setTimeout(() => {
+      const el = document.getElementById('country-detail');
+      if (el) window.scrollTo({ top: el.getBoundingClientRect().top + window.scrollY - 16, behavior: 'smooth' });
+    }, 60);
+  };
+  const openDetail = en => {
     const idx = DEST.findIndex(d => d[0] === en);
     if (idx < 0) return;
     setSelected(en);
+    setDetail(en);
     setDestOpen(false);
     setDestQuery('');
     setDestPage(Math.floor(idx / PER_PAGE) + 1);
-    requestAnimationFrame(() => {
+    scrollToDetail();
+  };
+  const pickCountry = openDetail;
+  const closeDetail = () => {
+    setDetail(null);
+    setTimeout(() => {
       if (destRef.current) {
-        const y = destRef.current.getBoundingClientRect().top + window.scrollY - 88;
+        const y = destRef.current.getBoundingClientRect().top + window.scrollY - 24;
         window.scrollTo({ top: y, behavior: 'smooth' });
       }
-    });
+    }, 60);
   };
   const num = n => bn ? String(n).replace(/\d/g, d => '০১২৩৪৫৬৭৮৯'[d]) : n;
   const goPage = p => {
@@ -720,6 +861,7 @@ function App() {
     });
   };
   const selectedDest = DEST.find(d => d[0] === selected);
+  const detailDest = DEST.find(d => d[0] === detail);
   const nav = [[t.home, '#home'], [t.countries, '#countries'], [t.contact, WA]];
   const statIcons = [P.star, P.award, P.globe, P.users];
   return /*#__PURE__*/React.createElement("div", {
@@ -783,27 +925,27 @@ function App() {
     onClick: () => setDestOpen(false),
     className: "fixed inset-0 z-20 cursor-default bg-transparent"
   }), /*#__PURE__*/React.createElement("div", {
-    className: "dest-pill-wrap relative z-30 mx-auto mt-9 w-full max-w-[880px] sm:mt-11"
+    className: "dest-pill-wrap relative z-30 mx-auto mt-5 w-full max-w-[720px] sm:mt-6"
   }, /*#__PURE__*/React.createElement("div", {
-    className: "flex items-center gap-3 rounded-full border border-white bg-white p-2 pl-3 shadow-[0_24px_55px_-20px_rgba(11,79,190,.45)] sm:gap-5 sm:pl-4"
+    className: "flex items-center gap-2.5 rounded-full border border-white bg-white p-1.5 pl-2.5 shadow-[0_24px_55px_-20px_rgba(11,79,190,.45)] sm:gap-4 sm:pl-3"
   }, /*#__PURE__*/React.createElement(Flag, {
     code: "sa",
-    large: true
+    medium: true
   }), /*#__PURE__*/React.createElement("span", {
     className: "hidden shrink-0 leading-tight min-[520px]:block"
   }, /*#__PURE__*/React.createElement("span", {
-    className: "block text-[11px] font-semibold text-[#C8102E]"
+    className: "block text-[10px] font-semibold text-[#C8102E]"
   }, t.residentIn), /*#__PURE__*/React.createElement("span", {
-    className: "block whitespace-nowrap text-[15px] font-bold text-[#161616] sm:text-[17px]"
+    className: "block whitespace-nowrap text-[13.5px] font-bold text-[#161616] sm:text-[15px]"
   }, t.saudiArabia)), /*#__PURE__*/React.createElement("span", {
     "aria-hidden": "true",
-    className: "hidden h-10 w-px shrink-0 bg-slate-200 min-[520px]:block"
+    className: "hidden h-8 w-px shrink-0 bg-slate-200 min-[520px]:block"
   }), /*#__PURE__*/React.createElement("span", {
     "aria-hidden": "true",
     className: "hidden shrink-0 text-[#E11D2E] sm:block"
   }, /*#__PURE__*/React.createElement(Icon, {
     d: P.plane,
-    size: 26,
+    size: 21,
     sw: 1.5
   })), /*#__PURE__*/React.createElement("button", {
     type: "button",
@@ -814,47 +956,46 @@ function App() {
   }, /*#__PURE__*/React.createElement("span", {
     className: "min-w-0 leading-tight"
   }, /*#__PURE__*/React.createElement("span", {
-    className: "block text-[11px] font-semibold text-[#C8102E]"
+    className: "block text-[10px] font-semibold text-[#C8102E]"
   }, t.countryLabel), /*#__PURE__*/React.createElement("span", {
-    className: "block truncate text-[15px] sm:text-[17px] " + (selectedDest ? "font-bold text-[#161616]" : "text-slate-400")
+    className: "block truncate text-[13.5px] sm:text-[15px] " + (selectedDest ? "font-bold text-[#161616]" : "text-slate-400")
   }, selectedDest ? (bn ? selectedDest[1] : selectedDest[0]) : t.selectCountry)), /*#__PURE__*/React.createElement("span", {
     className: "shrink-0 text-slate-400 transition-transform duration-200 " + (destOpen ? "rotate-180" : "")
   }, /*#__PURE__*/React.createElement(Icon, {
     d: P.chev,
-    size: 18
-  }))), selectedDest ? /*#__PURE__*/React.createElement("a", {
-    href: waText((bn ? "আসসালামু আলাইকুম, আমি " : "Hello, I need help with a visa for ") + (bn ? selectedDest[1] : selectedDest[0]) + (bn ? " ভিসা নিয়ে সাহায্য চাই।" : ".")),
-    target: "_blank",
-    rel: "noreferrer",
-    "aria-label": t.askCountry + ": " + selectedDest[0],
-    title: t.askCountry,
-    className: "grid h-[52px] w-[52px] shrink-0 place-items-center rounded-full bg-[#E11D2E] text-white shadow-[0_12px_26px_-10px_rgba(225,29,46,.65)] transition hover:bg-[#C8102E]"
+    size: 16
+  }))), selectedDest ? /*#__PURE__*/React.createElement("button", {
+    type: "button",
+    onClick: () => openDetail(selectedDest[0]),
+    "aria-label": (bn ? "বিস্তারিত দেখুন: " : "View details: ") + selectedDest[0],
+    title: bn ? "বিস্তারিত দেখুন" : "View details",
+    className: "grid h-[42px] w-[42px] shrink-0 place-items-center rounded-full bg-[#E11D2E] text-white shadow-[0_12px_26px_-10px_rgba(225,29,46,.65)] transition hover:bg-[#C8102E]"
   }, /*#__PURE__*/React.createElement(Icon, {
     d: P.search,
-    size: 22,
+    size: 19,
     sw: 2.2
   })) : /*#__PURE__*/React.createElement("button", {
     type: "button",
     onClick: () => setDestOpen(!destOpen),
     "aria-label": t.selectCountry,
-    className: "grid h-[52px] w-[52px] shrink-0 place-items-center rounded-full bg-[#E11D2E] text-white shadow-[0_12px_26px_-10px_rgba(225,29,46,.65)] transition hover:bg-[#C8102E]"
+    className: "grid h-[42px] w-[42px] shrink-0 place-items-center rounded-full bg-[#E11D2E] text-white shadow-[0_12px_26px_-10px_rgba(225,29,46,.65)] transition hover:bg-[#C8102E]"
   }, /*#__PURE__*/React.createElement(Icon, {
     d: P.search,
-    size: 22,
+    size: 19,
     sw: 2.2
   }))), destOpen && /*#__PURE__*/React.createElement("div", {
-    className: "absolute left-0 right-0 top-[calc(100%+10px)] overflow-hidden rounded-[22px] border border-[#E8E8E8] bg-white text-left shadow-soft"
+    className: "absolute left-1/2 top-[calc(100%+8px)] w-[min(420px,calc(100vw-32px))] -translate-x-1/2 overflow-hidden rounded-[18px] border border-[#E8E8E8] bg-white text-left shadow-soft"
   }, /*#__PURE__*/React.createElement("input", {
     type: "text",
     value: destQuery,
     onChange: e => setDestQuery(e.target.value),
     placeholder: t.searchCountry,
     "aria-label": t.searchCountry,
-    className: "w-full border-b border-[#EFEFEF] px-5 py-3.5 text-[15px] text-navy outline-none placeholder:text-slate-400"
+    className: "w-full border-b border-[#EFEFEF] px-4 py-2.5 text-[13.5px] text-navy outline-none placeholder:text-slate-400"
   }), /*#__PURE__*/React.createElement("ul", {
     role: "listbox",
     "aria-label": t.countryLabel,
-    className: "country-scroll max-h-[55vh] overflow-y-auto py-2"
+    className: "country-scroll max-h-[280px] overflow-y-auto py-1.5"
   }, DEST.filter(d => (d[0] + " " + d[1]).toLowerCase().includes(destQuery.trim().toLowerCase())).map(([en, bnName, img, alt, badge, code]) => /*#__PURE__*/React.createElement("li", {
     key: en
   }, /*#__PURE__*/React.createElement("button", {
@@ -862,23 +1003,27 @@ function App() {
     role: "option",
     "aria-selected": selected === en,
     onClick: () => pickCountry(en),
-    className: "flex h-[42px] w-full items-center gap-3 px-5 text-left text-[15px] transition-colors hover:bg-[#FFF1F2] " + (selected === en ? "bg-[#FFF1F2] font-bold text-[#161616]" : "text-navy")
+    className: "flex h-[34px] w-full items-center gap-2.5 px-4 text-left text-[13.5px] transition-colors hover:bg-[#FFF1F2] " + (selected === en ? "bg-[#FFF1F2] font-bold text-[#161616]" : "text-navy")
   }, /*#__PURE__*/React.createElement(Flag, {
-    code: code
+    code: code,
+    small: true
   }), /*#__PURE__*/React.createElement("span", {
     className: "truncate"
   }, bn ? bnName : en))))))))), React.createElement("div", {
-    className: "dest-wrap pb-28 pt-[80px] sm:pb-32 sm:pt-[86px]"
-  }, React.createElement("div", {
+    className: "dest-wrap pb-28 pt-[54px] sm:pb-32 sm:pt-[60px]"
+  }, detailDest ? React.createElement(CountryDetail, {
+    dest: detailDest,
+    bn: bn,
+    onBack: closeDetail
+  }) : null, React.createElement("div", {
     ref: destRef,
-    className: "grid scroll-mt-24 grid-cols-2 gap-x-4 gap-y-9 sm:gap-x-5 sm:gap-y-11 lg:grid-cols-4 lg:gap-x-6 lg:gap-y-12"
-  }, pageDest.map(([en, bnName, img, alt, badge, code, pos]) => /*#__PURE__*/React.createElement("a", {
+    className: detailDest ? "hidden" : "grid scroll-mt-24 grid-cols-2 gap-x-4 gap-y-9 sm:gap-x-5 sm:gap-y-11 lg:grid-cols-4 lg:gap-x-6 lg:gap-y-12"
+  }, pageDest.map(([en, bnName, img, alt, badge, code, pos]) => /*#__PURE__*/React.createElement("button", {
     key: destPage + "-" + en,
-    href: waText((bn ? "আসসালামু আলাইকুম, আমি " : "Hello, I need help with a visa for ") + (bn ? bnName : en) + (bn ? " ভিসা নিয়ে সাহায্য চাই।" : ".")),
-    target: "_blank",
-    rel: "noreferrer",
-    "aria-label": en,
-    className: "dest group block min-w-0"
+    type: "button",
+    onClick: () => openDetail(en),
+    "aria-label": en + (bn ? " — বিস্তারিত দেখুন" : " — view visa details"),
+    className: "dest group block w-full min-w-0 cursor-pointer text-left"
   }, /*#__PURE__*/React.createElement("div", {
     className: "relative aspect-[4/3] w-full overflow-hidden rounded-[14px] bg-[#EDEDED]" + (selected === en ? " dest-highlight" : "")
   }, /*#__PURE__*/React.createElement("img", {
@@ -909,7 +1054,7 @@ function App() {
   }), /*#__PURE__*/React.createElement("span", {
     className: "whitespace-nowrap font-bold leading-tight text-[#161616] transition-colors group-hover:text-[#E11D2E] " + ((bn ? bnName : en).length > 15 ? "text-[13px] sm:text-[16px]" : "text-[15px] sm:text-[17px]")
   }, bn ? bnName : en))))), /*#__PURE__*/React.createElement("nav", {
-    className: "mt-12 flex justify-center",
+    className: detailDest ? "hidden" : "mt-12 flex justify-center",
     "aria-label": "Pagination"
   }, /*#__PURE__*/React.createElement("div", {
     className: "flex flex-wrap items-center justify-center gap-1 rounded-full border border-[#E8E8E8] bg-white px-3 py-2 shadow-card sm:gap-2 sm:px-5"
@@ -938,7 +1083,7 @@ function App() {
   }, t.next), "›"), /*#__PURE__*/React.createElement("span", {
     className: "ml-2 hidden items-center border-l border-[#EFEFEF] pl-4 text-sm font-medium text-slate2 md:flex"
   }, t.pageOf.replace("{a}", num(pageDest.length))))), /*#__PURE__*/React.createElement("p", {
-    className: "mt-3.5 text-center text-sm font-medium text-slate2 md:hidden"
+    className: detailDest ? "hidden" : "mt-3.5 text-center text-sm font-medium text-slate2 md:hidden"
   }, t.pageOf.replace("{a}", num(pageDest.length))))), /*#__PURE__*/React.createElement("a", {
     href: WA,
     target: "_blank",
