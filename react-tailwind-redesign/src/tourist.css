@@ -179,3 +179,66 @@
 @media(max-width:950px){.tourist-filter-tabs{gap:7px}.tourist-filter-tabs button{font-size:11px;padding:13px 15px;min-height:42px}}
 @media(max-width:650px){.destination-hero-search{bottom:-29px}.destination-country-dropdown{left:-46px;right:-54px;top:calc(100% + 21px);max-height:265px}.destination-chooser>label{font-size:8px}.destination-input-wrap>input,.destination-input-wrap>input::placeholder{font-size:10px}.destination-chevron-btn{width:18px}.tourist-filter-tabs{gap:7px}.tourist-filter-tabs button{font-size:11px;padding:12px 14px;min-height:39px}.tourist-filters{margin-top:0;margin-bottom:20px}.tourist-below{padding-top:95px}}
 @media(prefers-reduced-motion:reduce){.destination-country-dropdown{animation:none}.destination-country-dropdown>button,.tourist-filter-tabs button{transition:none}}
+
+/* Country dropdown closes on outside click; place search above hero divider */
+.destination-search-hero{position:relative;z-index:12}
+.destination-search-inner{isolation:isolate}
+.destination-hero-search{bottom:18px;z-index:110}
+.destination-country-dropdown{z-index:200}
+.tourist-below{padding-top:58px}
+.tourist-gallery-heading{margin-bottom:24px}
+.tourist-gallery-heading p{display:none}
+.tourist-results-summary{justify-content:flex-start}
+.destination-photo-frame{position:absolute;inset:0;display:block;overflow:hidden;background:linear-gradient(120deg,#dde7f5,#f0f4fb 40%,#dfe9f4);border-radius:inherit}
+.destination-photo-frame:not(.is-loaded)::after{content:"";position:absolute;inset:0;background:linear-gradient(100deg,transparent 15%,#ffffff78 45%,transparent 73%);animation:destination-photo-pulse 1.65s linear infinite;pointer-events:none}
+@keyframes destination-photo-pulse{from{transform:translateX(-100%)}to{transform:translateX(100%)}}
+.tourist-destination-image>.destination-photo-frame>img{display:block;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .35s ease,transform .45s ease}
+.tourist-destination-image>.destination-photo-frame.is-loaded>img{opacity:1}
+.tourist-destination-tile:hover .destination-photo-frame>img{transform:scale(1.045)}
+.destination-image-placeholder{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:10px;color:#9aaec8;background:radial-gradient(circle at 55% 25%,#f3f7fd,#dce7f5)}
+.destination-image-placeholder small{font-size:12px;font-weight:800;letter-spacing:.7px;color:#748eae}
+.destination-photo-frame:not(.is-loaded) .destination-image-placeholder{opacity:1}
+.country-detail-page{background:#f9fbff;min-height:75vh;padding:33px 0 76px}
+.country-detail-container{max-width:1260px;margin:0 auto;width:calc(100% - 54px)}
+.country-back-btn{display:flex;align-items:center;gap:9px;color:#31518b;font-size:12px;font-weight:850;background:#fff;border:1px solid #e0e8f3;border-radius:10px;padding:11px 16px;margin-bottom:26px;transition:background .2s}
+.country-back-btn:hover{background:#edf3fe}
+.country-detail-grid{display:grid;grid-template-columns:.98fr 1.02fr;gap:54px;align-items:start}
+.country-detail-visual{position:relative;height:490px;border-radius:23px;background:#d6e5f4;box-shadow:0 15px 38px #1b3d7720;overflow:hidden}
+.country-detail-photo{position:absolute;inset:0}
+.country-detail-photo .destination-photo-frame{border-radius:0}
+.country-detail-photo .destination-photo-frame>img{height:100%;width:100%;object-fit:cover;opacity:0;transition:opacity .35s}
+.country-detail-photo .destination-photo-frame.is-loaded>img{opacity:1}
+.country-detail-visual:after{content:"";position:absolute;inset:54% 0 0;background:linear-gradient(transparent,#081f4c99);pointer-events:none}
+.country-detail-flag{position:absolute;z-index:2;top:18px;left:18px;display:flex;align-items:center;gap:10px;background:#fff;border-radius:12px;padding:9px 14px;color:#233e73;font-size:12px;font-weight:850;box-shadow:0 4px 17px #0e30542b}
+.country-detail-flag img{height:25px;width:35px;object-fit:cover;border-radius:4px}
+.country-detail-city{position:absolute;z-index:2;bottom:26px;left:26px;display:flex;align-items:center;gap:8px;color:#fff;font-size:14px;font-weight:850}
+.country-detail-content{padding-top:14px}
+.country-detail-eyebrow{font-size:10px;letter-spacing:1.4px;font-weight:900;color:#d42d49}
+.country-detail-content h1{font-size:clamp(33px,3.6vw,52px);line-height:1.13;font-weight:900;color:#19356f;letter-spacing:-1.6px;margin:17px 0 20px}
+.country-detail-content h1 em{display:block;font-style:normal;color:#e62948;font-size:.67em;letter-spacing:-.7px;margin-top:9px}
+.country-detail-intro{color:#73849e;font-size:13px;line-height:1.85}
+.country-detail-pricing{display:grid;grid-template-columns:1fr 1fr;gap:11px;margin:25px 0;background:#fff}
+.country-detail-pricing>div{background:#fff;padding:20px;border:1px solid #e6ecf6;border-radius:13px}
+.country-detail-pricing small{display:block;font-size:9px;color:#8a9cb3;font-weight:900;letter-spacing:.5px}
+.country-detail-pricing strong{display:block;margin:8px 0;color:#183b82;font-size:23px;font-weight:900}
+.country-detail-pricing span{display:block;color:#91a0b3;font-size:9px}
+.country-detail-content h2{font-size:19px;color:#1e386f;font-weight:900;margin:18px 0 8px}
+.country-contact-description{font-size:12px;color:#7d8da2;line-height:1.7}
+.country-detail-actions{display:flex;flex-wrap:wrap;gap:11px;margin-top:19px}
+.country-whatsapp-btn,.country-call-btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;min-height:49px;padding:0 17px;font-size:11px;font-weight:900;border-radius:10px;white-space:nowrap}
+.country-whatsapp-btn{background:#16a766;color:white;box-shadow:0 8px 18px #18a56a29}.country-whatsapp-btn:hover{background:#118954}
+.country-call-btn{background:white;border:1px solid #dee7f3;color:#254078}
+.country-detail-info{margin-top:59px;padding:35px 0}
+.country-info-heading>span{font-size:10px;color:#e52b49;font-weight:900;letter-spacing:1.6px}
+.country-info-heading h2{margin:9px 0 14px;color:#18356d;font-size:28px;font-weight:900;letter-spacing:-.9px}
+.country-info-heading p{font-size:12px;color:#7587a0;line-height:1.8;max-width:790px}
+.country-info-columns{display:grid;grid-template-columns:1fr 1fr;gap:21px;margin-top:26px}
+.country-info-columns>article{background:#fff;border:1px solid #e5edf8;border-radius:16px;padding:28px 28px 25px;box-shadow:0 5px 18px #183f7610}
+.country-info-icon{width:47px;height:47px;display:grid;place-items:center;border-radius:12px;background:#eaf0ff;color:#3156a2}
+.country-info-columns h3{font-size:16px;color:#203d76;font-weight:900;margin:15px 0}
+.country-info-columns ul{list-style:disc;margin-left:16px;padding-left:8px;color:#6f809c;line-height:2;font-size:12px}
+.country-detail-notice{margin-top:22px;display:flex;gap:12px;background:#edf3fd;color:#5e7295;font-size:11px;line-height:1.7;padding:19px;border-radius:13px}
+.country-detail-notice svg{flex:none;color:#31579d}
+@media(max-width:850px){.country-detail-grid{grid-template-columns:1fr;gap:26px}.country-detail-visual{height:380px}.country-detail-content{padding-top:0}}
+@media(max-width:650px){.destination-hero-search{bottom:11px}.tourist-below{padding-top:52px}.country-detail-container{width:calc(100% - 30px)}.country-detail-page{padding-top:21px}.country-detail-visual{height:295px;border-radius:16px}.country-detail-pricing>div{padding:13px}.country-detail-pricing strong{font-size:17px}.country-detail-content h1{font-size:34px}.country-detail-info{margin-top:32px}.country-info-columns{grid-template-columns:1fr;gap:13px}.country-info-columns>article{padding:20px}.country-detail-actions>a{flex:1}.country-info-heading h2{font-size:23px}}
+@media(prefers-reduced-motion:reduce){.destination-photo-frame:not(.is-loaded)::after{animation:none}.destination-photo-frame>img{transition:none!important}}
