@@ -691,16 +691,17 @@ function Flag({ code, large = false, medium = false, small = false }) {
     h('svg', { viewBox: '0 0 36 24', preserveAspectRatio: 'xMidYMid slice' }, F[code] || [R(0,0,36,24,'#C9971F')]));
 }
 
-function HeaderHero({ t, bn, setLang, menu, setMenu }) {
+function HeaderHero({ t, bn, setLang, menu, setMenu, onNav }) {
   const h = React.createElement;
-  const nav = [[t.home, '#home', true], [t.countries, '#countries', false], [t.contact, WA, false]];
+  const nav = [[t.home, '#home', true, 'home'], [t.countries, '#countries', false, 'countries'], [t.contact, WA, false, 'contact']];
+  const navClick = kind => e => { if (onNav && onNav(kind)) e.preventDefault(); };
   const consult = bn ? 'ফ্রি কনসালটেশন' : 'Free Consultation';
   const waConsult = waText(bn ? 'আসসালামু আলাইকুম, আমি ফ্রি কনসালটেশন বুক করতে চাই।' : 'Hello, I would like to book a free consultation.');
   const mountain = h('svg', { width: 34, height: 24, viewBox: '0 0 34 24', fill: 'none', 'aria-hidden': 'true' },
     h('path', { d: 'M2 21 L12 6 L17 13 L21 8 L32 21 Z', fill: '#0B4FBE' }),
     h('path', { d: 'M17 13 L21 8 L32 21 L20 21 Z', fill: '#E11D2E', opacity: .9 }),
     h('path', { d: 'M9.5 10.5 L12 6 L14.6 10.2 L12.8 11.6 L11.2 10.4 Z', fill: '#FFFFFF' }));
-  const logo = h('a', { href: '#home', className: 'flex items-center gap-2.5 shrink-0 min-w-0 btn-lift', 'aria-label': 'KH Dream Services Ltd' },
+  const logo = h('a', { href: '#home', onClick: navClick('home'), className: 'flex items-center gap-2.5 shrink-0 min-w-0 btn-lift', 'aria-label': 'KH Dream Services Ltd' },
     mountain,
     h('span', { className: 'leading-[1.05] font-extrabold tracking-wide text-[#0B2A5B] text-[12px] sm:text-[15px]' },
       'KH DREAM', h('br'), h('span', { className: 'text-[#E11D2E]' }, 'SERVICES LTD')));
@@ -711,8 +712,8 @@ function HeaderHero({ t, bn, setLang, menu, setMenu }) {
     h('div', { className: 'mx-auto flex max-w-[1600px] items-center justify-between gap-3 px-4 sm:px-8 py-3' },
       logo,
       h('nav', { className: 'hidden lg:flex items-center', 'aria-label': 'Main' },
-        nav.map(([label, href, active], i) => h('a', {
-          key: label, href,
+        nav.map(([label, href, active, kind], i) => h('a', {
+          key: label, href, onClick: navClick(kind),
           target: href.startsWith('http') ? '_blank' : undefined,
           rel: href.startsWith('http') ? 'noreferrer' : undefined,
           className: 'nav-link px-6 text-[15px] font-semibold text-[#0B2A5B] hover:text-[#E11D2E] transition-colors ' + (i > 0 ? 'border-l border-[#DCEBFF] ' : '') + (active ? 'on text-[#E11D2E]' : '')
@@ -725,11 +726,11 @@ function HeaderHero({ t, bn, setLang, menu, setMenu }) {
           h('svg', { width: 22, height: 22, viewBox: '0 0 24 24', fill: 'none', stroke: 'currentColor', strokeWidth: 2, strokeLinecap: 'round' },
             h('path', { d: menu ? 'M6 6l12 12M18 6L6 18' : 'M4 7h16M4 12h16M4 17h16' }))))),
     menu && h('div', { className: 'anim-up border-t border-[#DCEBFF] bg-white/95 px-4 pb-5 pt-2 lg:hidden' },
-      nav.map(([label, href], i) => h('a', {
+      nav.map(([label, href, active, kind], i) => h('a', {
         key: label, href,
         target: href.startsWith('http') ? '_blank' : undefined,
         rel: href.startsWith('http') ? 'noreferrer' : undefined,
-        onClick: () => setMenu(false),
+        onClick: e => { if (onNav && onNav(kind)) e.preventDefault(); setMenu(false); },
         style: { animationDelay: (i * 70) + 'ms' },
         className: 'anim-up flex items-center justify-between border-b border-[#EEF2F7] py-3.5 text-[17px] font-semibold text-[#0B2A5B]'
       }, label, h('span', { className: '-rotate-90 text-[#E11D2E]' }, h(Icon, { d: P.chev, size: 18 })))),
@@ -873,7 +874,7 @@ function CountryDetail({ dest, bn, onBack }) {
   const waBtn = (cls) => h('a', { href: waLink, target: '_blank', rel: 'noreferrer', className: cls },
     h(WhatsAppIcon, { size: 21 }), L.waBtn);
 
-  return h('div', { id: 'country-detail', className: 'detail-in -mt-10 scroll-mt-20 sm:-mt-12' },
+  return h('div', { id: 'country-detail', className: 'detail-in scroll-mt-20' },
     /* photo band */
     h('div', { className: 'relative -mx-4 h-[205px] overflow-hidden bg-[#0B2A5B] sm:-mx-8 sm:h-[300px] lg:h-[350px]' },
       h('img', { src: IMG[img], alt: alt, style: { objectPosition: pos || 'center' }, className: 'detail-hero-img absolute inset-0 h-full w-full object-cover' }),
@@ -1049,10 +1050,7 @@ function App() {
   const pageDest = filteredDest.slice((safePage - 1) * PER_PAGE, safePage * PER_PAGE);
   const pickRegion = r => { setRegion(r); setDestPage(1); };
   const scrollToDetail = () => {
-    setTimeout(() => {
-      const el = document.getElementById('country-detail');
-      if (el) window.scrollTo({ top: el.getBoundingClientRect().top + window.scrollY - 84, behavior: 'smooth' });
-    }, 60);
+    requestAnimationFrame(() => window.scrollTo({ top: 0, behavior: 'instant' }));
   };
   const openDetail = en => {
     const idx = DEST.findIndex(d => d[0] === en);
@@ -1073,6 +1071,16 @@ function App() {
       }
     }, 60);
   };
+  const onNav = kind => {
+    if (!detail) return false;
+    if (kind === 'home') {
+      setDetail(null);
+      requestAnimationFrame(() => window.scrollTo({ top: 0, behavior: 'instant' }));
+      return true;
+    }
+    if (kind === 'countries') { closeDetail(); return true; }
+    return false;
+  };
   const num = n => bn ? String(n).replace(/\d/g, d => '০১২৩৪৫৬৭৮৯'[d]) : n;
   const goPage = p => {
     const np = Math.min(pageCount, Math.max(1, p));
@@ -1090,10 +1098,10 @@ function App() {
   const statIcons = [P.star, P.award, P.globe, P.users];
   return /*#__PURE__*/React.createElement("div", {
     className: "bg-white"
-  }, React.createElement(HeaderHero, { t: t, bn: bn, setLang: setLang, menu: menu, setMenu: setMenu }), React.createElement("section", {
+  }, React.createElement(HeaderHero, { t: t, bn: bn, setLang: setLang, menu: menu, setMenu: setMenu, onNav: onNav }), React.createElement("section", {
     id: "countries",
     className: "dest-section scroll-mt-16"
-  }, h("div", {
+  }, detailDest ? null : h("div", {
     id: "home",
     className: "dest-header scroll-mt-20"
   },
@@ -1177,7 +1185,7 @@ function App() {
                   onClick: () => pickCountry(en),
                   className: "flex h-[34px] min-h-[34px] w-full shrink-0 items-center gap-2.5 px-4 text-left text-[14px] transition-colors hover:bg-[#FFF1F2] " + (selected === en ? "bg-[#FFF1F2] font-bold text-[#161616]" : "text-navy")
                 }, h(Flag, { code: code, small: true }), h("span", { className: "truncate" }, bn ? bnName : en))))))))), React.createElement("div", {
-    className: "dest-wrap pb-28 pt-10 sm:pb-32 sm:pt-12"
+    className: detailDest ? "dest-wrap pb-28 sm:pb-32" : "dest-wrap pb-28 pt-10 sm:pb-32 sm:pt-12"
   }, detailDest ? React.createElement(CountryDetail, {
     dest: detailDest,
     bn: bn,
