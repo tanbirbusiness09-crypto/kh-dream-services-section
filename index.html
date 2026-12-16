@@ -21,7 +21,7 @@ tailwind.config = { theme: { extend: {
 </script>
 <style>
   html{scroll-behavior:smooth}
-  html,body{overflow-x:clip} body{margin:0;background:#FFFEF8;color:#12263A;font-family:"Plus Jakarta Sans","Hind Siliguri",system-ui,sans-serif;padding-bottom:calc(64px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+  html,body{overflow-x:clip} body{margin:0;background:#EDF6FF;color:#12263A;font-family:"Plus Jakarta Sans","Hind Siliguri",system-ui,sans-serif;padding-bottom:calc(64px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
   button,a,input{min-height:36px}
   .reveal{opacity:0;transform:translateY(26px);transition:opacity .7s ease,transform .7s cubic-bezier(.22,.8,.3,1)}
   .reveal.in{opacity:1;transform:none}
@@ -569,10 +569,10 @@ function App() {
     });
   };
   const selectedDest = DEST.find(d => d[0] === selected);
-  const nav = [[t.home, '#home'], [t.visa, '#services'], [t.countries, '#countries'], [t.about, '#about'], [t.contact, '#contact'], [t.resources, '#guides']];
+  const nav = [[t.home, '#home'], [t.countries, '#countries'], [t.contact, WA]];
   const statIcons = [P.star, P.award, P.globe, P.users];
   return /*#__PURE__*/React.createElement("div", {
-    className: "bg-ivory"
+    className: "bg-[#EDF6FF]"
   }, /*#__PURE__*/React.createElement("header", {
     className: "relative z-40 bg-white shadow-[0_2px_18px_rgba(18,38,58,.07)]"
   }, /*#__PURE__*/React.createElement("div", {
@@ -583,6 +583,8 @@ function App() {
   }, nav.map(([label, href]) => /*#__PURE__*/React.createElement("a", {
     key: href + label,
     href: href,
+    target: href.startsWith('http') ? '_blank' : undefined,
+    rel: href.startsWith('http') ? 'noreferrer' : undefined,
     className: "flex items-center whitespace-nowrap text-sm xl:text-[15px] font-medium text-navy hover:text-golddeep transition-colors"
   }, label))), /*#__PURE__*/React.createElement("div", {
     className: "flex items-center gap-2 sm:gap-3"
@@ -623,6 +625,8 @@ function App() {
   }, nav.map(([label, href]) => /*#__PURE__*/React.createElement("a", {
     key: href + label,
     href: href,
+    target: href.startsWith('http') ? '_blank' : undefined,
+    rel: href.startsWith('http') ? 'noreferrer' : undefined,
     onClick: () => setMenu(false),
     className: "flex items-center justify-between border-b border-cream py-3.5 text-[17px] font-semibold text-navy"
   }, label, /*#__PURE__*/React.createElement("span", {
@@ -712,7 +716,7 @@ function App() {
     id: "countries",
     className: "dest-section"
   }, /*#__PURE__*/React.createElement("div", {
-    className: "mx-auto max-w-[1320px] px-4 py-14 sm:px-6 sm:py-20"
+    className: "mx-auto max-w-[1320px] px-4 pb-28 pt-14 sm:px-6 sm:pb-32 sm:pt-20"
   }, /*#__PURE__*/React.createElement(Reveal, {
     className: "text-center"
   }, /*#__PURE__*/React.createElement("span", {
@@ -879,360 +883,7 @@ function App() {
     className: "ml-2 hidden items-center border-l border-[#E6F0FB] pl-4 text-sm font-medium text-slate2 md:flex"
   }, t.pageOf.replace("{a}", num(pageDest.length))))), /*#__PURE__*/React.createElement("p", {
     className: "mt-3.5 text-center text-sm font-medium text-slate2 md:hidden"
-  }, t.pageOf.replace("{a}", num(pageDest.length))))), React.createElement("section", {
-    id: "about",
-    className: "bg-[#FFF9EA]"
-  }, /*#__PURE__*/React.createElement("div", {
-    className: "mx-auto grid max-w-wrap gap-10 px-4 py-16 sm:px-6 sm:py-20 lg:grid-cols-2 lg:gap-14"
-  }, /*#__PURE__*/React.createElement(Reveal, null, /*#__PURE__*/React.createElement(Eyebrow, null, t.assistBadge), /*#__PURE__*/React.createElement("h2", {
-    className: "mt-5 text-4xl font-extrabold leading-tight tracking-tight text-navy sm:text-[44px]"
-  }, t.assistH), /*#__PURE__*/React.createElement("p", {
-    className: "mt-5 leading-relaxed text-slate2"
-  }, t.assist1), /*#__PURE__*/React.createElement("p", {
-    className: "mt-4 leading-relaxed text-slate2"
-  }, t.assist2), /*#__PURE__*/React.createElement("div", {
-    className: "mt-8 flex flex-col gap-3 sm:flex-row"
-  }, /*#__PURE__*/React.createElement("a", {
-    href: WA,
-    target: "_blank",
-    rel: "noreferrer",
-    className: "inline-flex min-h-[52px] items-center justify-center rounded-full bg-ink px-8 font-semibold text-white transition hover:bg-golddeep"
-  }, t.book), /*#__PURE__*/React.createElement("a", {
-    href: "#services",
-    className: "inline-flex min-h-[52px] items-center justify-center rounded-full border border-slate-300 bg-white px-8 font-semibold text-navy transition hover:border-gold hover:text-golddeep"
-  }, t.learn))), /*#__PURE__*/React.createElement("div", {
-    className: "grid gap-5 sm:grid-cols-2"
-  }, [[P.plane, t.tourist, t.touristD, t.exploreC, "#countries", "01 / TRAVEL"], [P.brief, t.business, t.businessD, t.chat, WA, "02 / WORK TRIPS"]].map(([icon, title, desc, link, href, tag], i) => /*#__PURE__*/React.createElement(Reveal, {
-    key: title,
-    delay: i * 110
-  }, /*#__PURE__*/React.createElement("div", {
-    className: "flex h-full flex-col rounded-[24px] border border-cream bg-white p-6 shadow-card"
-  }, /*#__PURE__*/React.createElement("div", {
-    className: "flex items-start justify-between"
-  }, /*#__PURE__*/React.createElement("span", {
-    className: "grid h-12 w-12 place-items-center rounded-2xl bg-cream text-gold"
-  }, /*#__PURE__*/React.createElement(Icon, {
-    d: icon
-  })), /*#__PURE__*/React.createElement("span", {
-    className: "rounded-full bg-cream px-3 py-1 text-[11px] font-bold tracking-wider text-golddeep"
-  }, tag)), /*#__PURE__*/React.createElement("h3", {
-    className: "mt-5 text-[22px] font-bold text-navy"
-  }, title), /*#__PURE__*/React.createElement("p", {
-    className: "mt-2 flex-1 leading-relaxed text-slate2"
-  }, desc), /*#__PURE__*/React.createElement("a", _extends({
-    href: href
-  }, href.startsWith('http') ? {
-    target: '_blank',
-    rel: 'noreferrer'
-  } : {}, {
-    className: "arrow-link mt-5 inline-flex items-center justify-between border-t border-cream pt-4 font-semibold text-golddeep"
-  }), link, /*#__PURE__*/React.createElement("span", {
-    className: "grid h-9 w-9 place-items-center rounded-full border border-gold/40"
-  }, /*#__PURE__*/React.createElement(Icon, {
-    d: P.arrowUR,
-    size: 16
-  }))))))))), /*#__PURE__*/React.createElement("section", {
-    className: "bg-white"
-  }, /*#__PURE__*/React.createElement("div", {
-    className: "mx-auto max-w-wrap px-4 py-16 sm:px-6 sm:py-20"
-  }, /*#__PURE__*/React.createElement(Reveal, {
-    className: "text-center"
-  }, /*#__PURE__*/React.createElement(Eyebrow, null, t.revBadge), /*#__PURE__*/React.createElement("h2", {
-    className: "mt-5 text-4xl font-extrabold tracking-tight text-ink sm:text-5xl"
-  }, t.revA, " ", /*#__PURE__*/React.createElement("span", {
-    className: "text-gold"
-  }, t.revB)), /*#__PURE__*/React.createElement("p", {
-    className: "mx-auto mt-4 max-w-[620px] leading-relaxed text-slate2"
-  }, t.revSub)), /*#__PURE__*/React.createElement(Reveal, {
-    delay: 120
-  }, /*#__PURE__*/React.createElement("div", {
-    className: "mt-10 overflow-hidden"
-  }, /*#__PURE__*/React.createElement("div", {
-    className: "track flex",
-    style: {
-      transform: "translateX(-" + slide * (100 / perView) + "%)"
-    }
-  }, REVIEWS.map((r, i) => /*#__PURE__*/React.createElement("div", {
-    key: i,
-    className: "shrink-0 px-2",
-    style: {
-      width: 100 / perView + "%"
-    }
-  }, /*#__PURE__*/React.createElement("article", {
-    className: "flex h-full flex-col rounded-[24px] border border-gold/25 bg-gradient-to-b from-cream/80 to-white p-6 shadow-card"
-  }, /*#__PURE__*/React.createElement("div", {
-    className: "flex gap-1 text-gold"
-  }, [0, 1, 2, 3, 4].map(s => /*#__PURE__*/React.createElement(Icon, {
-    key: s,
-    d: P.star,
-    size: 18,
-    fill: true
-  }))), /*#__PURE__*/React.createElement("p", {
-    className: "mt-4 flex-1 leading-relaxed text-slate2 " + (expanded[i] ? "" : "line-clamp-4")
-  }, bn ? r.textBn : r.textEn), /*#__PURE__*/React.createElement("button", {
-    onClick: () => setExpanded({
-      ...expanded,
-      [i]: !expanded[i]
-    }),
-    className: "mt-2 self-start font-semibold text-golddeep"
-  }, expanded[i] ? t.readLess : t.readMore), /*#__PURE__*/React.createElement("div", {
-    className: "mt-4 border-t border-cream pt-4"
-  }, /*#__PURE__*/React.createElement("div", {
-    className: "font-bold text-navy"
-  }, bn ? r.nameBn : r.nameEn), /*#__PURE__*/React.createElement("div", {
-    className: "text-[13px] text-slate2"
-  }, t.sample))))))), /*#__PURE__*/React.createElement("div", {
-    className: "mt-7 flex items-center justify-center gap-2"
-  }, Array.from({
-    length: maxSlide + 1
-  }).map((_, i) => /*#__PURE__*/React.createElement("button", {
-    key: i,
-    onClick: () => setSlide(i),
-    "aria-label": "Slide " + (i + 1),
-    className: "dot " + (slide === i ? "on w-12" : "w-9")
-  })))))), /*#__PURE__*/React.createElement("section", {
-    id: "services",
-    className: "bg-mint"
-  }, /*#__PURE__*/React.createElement("div", {
-    className: "mx-auto max-w-wrap px-4 py-16 sm:px-6 sm:py-20"
-  }, /*#__PURE__*/React.createElement(Reveal, {
-    className: "text-center"
-  }, /*#__PURE__*/React.createElement(Eyebrow, null, t.svcBadge), /*#__PURE__*/React.createElement("h2", {
-    className: "mt-5 text-4xl font-extrabold tracking-tight text-ink sm:text-5xl"
-  }, t.svcA, " ", /*#__PURE__*/React.createElement("span", {
-    className: "text-gold"
-  }, t.svcB)), /*#__PURE__*/React.createElement("p", {
-    className: "mx-auto mt-4 max-w-[700px] leading-relaxed text-slate2"
-  }, t.svcSub)), /*#__PURE__*/React.createElement("div", {
-    className: "mt-10 grid gap-5 md:grid-cols-2 lg:grid-cols-3"
-  }, SERVICES.map(([icon, en, bnT, enD, bnD], i) => /*#__PURE__*/React.createElement(Reveal, {
-    key: en,
-    delay: i % 3 * 90
-  }, /*#__PURE__*/React.createElement("div", {
-    className: "h-full rounded-[22px] bg-white p-6 shadow-card transition duration-300 hover:-translate-y-1 hover:shadow-soft"
-  }, /*#__PURE__*/React.createElement("span", {
-    className: "grid h-12 w-12 place-items-center rounded-2xl bg-cream text-gold"
-  }, /*#__PURE__*/React.createElement(Icon, {
-    d: icon
-  })), /*#__PURE__*/React.createElement("h3", {
-    className: "mt-4 text-xl font-bold text-navy"
-  }, bn ? bnT : en), /*#__PURE__*/React.createElement("p", {
-    className: "mt-2 leading-relaxed text-slate2"
-  }, bn ? bnD : enD))))))), /*#__PURE__*/React.createElement("section", {
-    id: "guides",
-    className: "bg-white"
-  }, /*#__PURE__*/React.createElement("div", {
-    className: "mx-auto max-w-wrap px-4 py-16 sm:px-6 sm:py-20"
-  }, /*#__PURE__*/React.createElement(Reveal, null, /*#__PURE__*/React.createElement("div", {
-    className: "flex flex-wrap items-end justify-between gap-5"
-  }, /*#__PURE__*/React.createElement("div", null, /*#__PURE__*/React.createElement(Eyebrow, null, t.blogBadge), /*#__PURE__*/React.createElement("h2", {
-    className: "mt-5 text-4xl font-extrabold tracking-tight text-navy sm:text-5xl"
-  }, t.blogH), /*#__PURE__*/React.createElement("p", {
-    className: "mt-3 max-w-[560px] leading-relaxed text-slate2"
-  }, t.blogSub)), /*#__PURE__*/React.createElement("a", {
-    href: WA,
-    target: "_blank",
-    rel: "noreferrer",
-    className: "arrow-link inline-flex items-center gap-2 rounded-full border border-gold/50 bg-cream/60 px-6 py-3 font-semibold text-golddeep transition hover:bg-cream"
-  }, t.visitBlog, /*#__PURE__*/React.createElement(Icon, {
-    d: P.arrowUR,
-    size: 16
-  })))), /*#__PURE__*/React.createElement("div", {
-    className: "mt-10 grid gap-6 md:grid-cols-3"
-  }, GUIDES.map(([img, en, bnT, enD, bnD], i) => /*#__PURE__*/React.createElement(Reveal, {
-    key: en,
-    delay: i * 100
-  }, /*#__PURE__*/React.createElement("article", {
-    className: "flex h-full flex-col rounded-[24px] border border-cream bg-white p-3 pb-6 shadow-card"
-  }, /*#__PURE__*/React.createElement("div", {
-    className: "aspect-[16/10] overflow-hidden rounded-2xl"
-  }, /*#__PURE__*/React.createElement("img", {
-    src: IMG[img],
-    alt: bn ? bnT : en,
-    loading: "lazy",
-    className: "h-full w-full object-cover"
-  })), /*#__PURE__*/React.createElement("div", {
-    className: "px-3 pt-5"
-  }, /*#__PURE__*/React.createElement("div", {
-    className: "text-[12px] font-bold uppercase tracking-[.14em] text-gold"
-  }, bn ? "ভিসা গাইড" : "Visa Guide"), /*#__PURE__*/React.createElement("h3", {
-    className: "mt-2 text-[22px] font-bold leading-snug text-navy"
-  }, bn ? bnT : en), /*#__PURE__*/React.createElement("p", {
-    className: "mt-2.5 leading-relaxed text-slate2 " + (guideOpen[i] ? "" : "line-clamp-3")
-  }, bn ? bnD : enD), /*#__PURE__*/React.createElement("button", {
-    onClick: () => setGuideOpen({
-      ...guideOpen,
-      [i]: !guideOpen[i]
-    }),
-    className: "arrow-link mt-4 inline-flex items-center gap-1.5 font-semibold text-golddeep"
-  }, guideOpen[i] ? t.readLess : t.readGuide, /*#__PURE__*/React.createElement(Icon, {
-    d: P.arrowUR,
-    size: 15
-  }))))))))), /*#__PURE__*/React.createElement("section", {
-    className: "bg-ivory"
-  }, /*#__PURE__*/React.createElement("div", {
-    className: "mx-auto max-w-wrap px-4 py-16 sm:px-6 sm:py-20"
-  }, /*#__PURE__*/React.createElement(Reveal, {
-    className: "text-center"
-  }, /*#__PURE__*/React.createElement(Eyebrow, null, t.faqBadge), /*#__PURE__*/React.createElement("h2", {
-    className: "mt-5 text-4xl font-extrabold tracking-tight text-ink sm:text-5xl"
-  }, t.faqA, " ", /*#__PURE__*/React.createElement("span", {
-    className: "text-gold"
-  }, t.faqB)), /*#__PURE__*/React.createElement("p", {
-    className: "mx-auto mt-4 max-w-[620px] leading-relaxed text-slate2"
-  }, t.faqSub)), /*#__PURE__*/React.createElement("div", {
-    className: "mx-auto mt-10 max-w-[860px] space-y-3.5"
-  }, FAQS.map(([en, bnQ, enA, bnA], i) => /*#__PURE__*/React.createElement(Reveal, {
-    key: en,
-    delay: Math.min(i, 4) * 60
-  }, /*#__PURE__*/React.createElement("div", {
-    className: "rounded-[18px] border bg-white shadow-card transition-colors " + (faq === i ? "border-gold/50" : "border-cream")
-  }, /*#__PURE__*/React.createElement("button", {
-    onClick: () => setFaq(faq === i ? -1 : i),
-    "aria-expanded": faq === i,
-    className: "flex w-full items-center justify-between gap-4 px-5 py-4 text-left"
-  }, /*#__PURE__*/React.createElement("span", {
-    className: "text-[16px] font-semibold sm:text-[17px] " + (faq === i ? "text-golddeep" : "text-navy")
-  }, bn ? bnQ : en), /*#__PURE__*/React.createElement("span", {
-    className: "shrink-0 text-gold transition-transform duration-300 " + (faq === i ? "rotate-180" : "")
-  }, /*#__PURE__*/React.createElement(Icon, {
-    d: P.chev,
-    size: 20
-  }))), /*#__PURE__*/React.createElement("div", {
-    className: "faq-body " + (faq === i ? "open" : "")
-  }, /*#__PURE__*/React.createElement("div", {
-    className: "faq-inner"
-  }, /*#__PURE__*/React.createElement("p", {
-    className: "border-t border-cream px-5 py-4 leading-relaxed text-slate2"
-  }, bn ? bnA : enA))))))), /*#__PURE__*/React.createElement("p", {
-    className: "mt-9 text-center text-slate2"
-  }, t.noAnswer, " ", /*#__PURE__*/React.createElement("a", {
-    href: WA,
-    target: "_blank",
-    rel: "noreferrer",
-    className: "inline-flex items-center px-1 font-bold text-golddeep underline underline-offset-4"
-  }, t.contactSupport)))), /*#__PURE__*/React.createElement("section", {
-    className: "bg-ivory px-4 pb-16 sm:px-6"
-  }, /*#__PURE__*/React.createElement(Reveal, null, /*#__PURE__*/React.createElement("div", {
-    className: "mx-auto max-w-wrap rounded-[30px] bg-pine px-5 py-14 text-center shadow-soft sm:px-10 sm:py-16"
-  }, /*#__PURE__*/React.createElement(Eyebrow, {
-    dark: true
-  }, t.ctaBadge), /*#__PURE__*/React.createElement("h2", {
-    className: "mx-auto mt-6 max-w-[820px] text-3xl font-extrabold leading-tight tracking-tight text-white sm:text-5xl"
-  }, t.ctaH), /*#__PURE__*/React.createElement("p", {
-    className: "mx-auto mt-5 max-w-[680px] leading-relaxed text-emerald-50/80"
-  }, t.ctaSub), /*#__PURE__*/React.createElement("a", {
-    href: WA,
-    target: "_blank",
-    rel: "noreferrer",
-    className: "mt-9 inline-flex min-h-[56px] items-center gap-2.5 rounded-full bg-gold px-9 text-base font-bold text-ink transition hover:bg-[#E3B341]"
-  }, t.book, /*#__PURE__*/React.createElement(Icon, {
-    d: P.arrowR,
-    size: 18
-  }))))), /*#__PURE__*/React.createElement("footer", {
-    id: "contact",
-    className: "bg-pine text-emerald-50/85"
-  }, /*#__PURE__*/React.createElement("div", {
-    className: "mx-auto grid max-w-wrap gap-11 px-4 py-14 sm:px-6 md:grid-cols-2 lg:grid-cols-[1.3fr_1fr_1fr_1.2fr]"
-  }, /*#__PURE__*/React.createElement("div", null, /*#__PURE__*/React.createElement(Logo, {
-    light: true
-  }), /*#__PURE__*/React.createElement("p", {
-    className: "mt-5 max-w-[300px] leading-relaxed"
-  }, t.footerBlurb), /*#__PURE__*/React.createElement("div", {
-    className: "mt-6 flex gap-3"
-  }, [["Facebook", "M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"], ["Instagram", "M7 2h10a5 5 0 0 1 5 5v10a5 5 0 0 1-5 5H7a5 5 0 0 1-5-5V7a5 5 0 0 1 5-5zM12 16a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM17.5 6.5h0"], ["Google", "M12 8v4h5.5A5.5 5.5 0 1 1 12 6.5c1.4 0 2.7.5 3.7 1.4l2.5-2.5A9 9 0 1 0 21 12.5c0-.6-.1-1.1-.2-1.6z"]].map(([name, d]) => /*#__PURE__*/React.createElement("a", {
-    key: name,
-    href: "https://www.khdreamservices.com/",
-    target: "_blank",
-    rel: "noreferrer",
-    "aria-label": name,
-    className: "grid h-11 w-11 place-items-center rounded-full border border-white/20 text-white transition hover:border-gold hover:text-gold"
-  }, /*#__PURE__*/React.createElement(Icon, {
-    d: d,
-    size: 19
-  }))), /*#__PURE__*/React.createElement("a", {
-    href: WA,
-    target: "_blank",
-    rel: "noreferrer",
-    "aria-label": "WhatsApp",
-    className: "grid h-11 w-11 place-items-center rounded-full border border-white/20 text-white transition hover:border-gold hover:text-gold"
-  }, /*#__PURE__*/React.createElement(WhatsAppIcon, {
-    size: 19
-  })))), /*#__PURE__*/React.createElement("div", null, /*#__PURE__*/React.createElement("h3", {
-    className: "text-lg font-bold text-white"
-  }, t.quick), /*#__PURE__*/React.createElement("ul", {
-    className: "mt-5 grid grid-cols-2 gap-x-4 gap-y-1 lg:grid-cols-1"
-  }, nav.map(([label, href]) => /*#__PURE__*/React.createElement("li", {
-    key: href + label
-  }, /*#__PURE__*/React.createElement("a", {
-    href: href,
-    className: "inline-flex items-center py-1.5 transition hover:text-gold"
-  }, label))))), /*#__PURE__*/React.createElement("div", null, /*#__PURE__*/React.createElement("h3", {
-    className: "text-lg font-bold text-white"
-  }, t.contactUs), /*#__PURE__*/React.createElement("ul", {
-    className: "mt-5 space-y-4"
-  }, /*#__PURE__*/React.createElement("li", {
-    className: "flex gap-3"
-  }, /*#__PURE__*/React.createElement("span", {
-    className: "mt-0.5 text-gold"
-  }, /*#__PURE__*/React.createElement(Icon, {
-    d: P.pin,
-    size: 19
-  })), t.riyadh), /*#__PURE__*/React.createElement("li", null, /*#__PURE__*/React.createElement("a", {
-    href: "tel:+966509350461",
-    className: "flex items-center gap-3 transition hover:text-gold"
-  }, /*#__PURE__*/React.createElement("span", {
-    className: "text-gold"
-  }, /*#__PURE__*/React.createElement(Icon, {
-    d: P.phone,
-    size: 19
-  })), /*#__PURE__*/React.createElement("span", {
-    dir: "ltr"
-  }, "0509350461"))), /*#__PURE__*/React.createElement("li", null, /*#__PURE__*/React.createElement("a", {
-    href: "https://www.khdreamservices.com/",
-    target: "_blank",
-    rel: "noreferrer",
-    className: "flex items-center gap-3 transition hover:text-gold"
-  }, /*#__PURE__*/React.createElement("span", {
-    className: "text-gold"
-  }, /*#__PURE__*/React.createElement(Icon, {
-    d: P.globe,
-    size: 19
-  })), "khdreamservices.com")))), /*#__PURE__*/React.createElement("div", null, /*#__PURE__*/React.createElement("h3", {
-    className: "text-lg font-bold text-white"
-  }, t.newsletter), /*#__PURE__*/React.createElement("p", {
-    className: "mt-5 leading-relaxed"
-  }, t.newsSub), /*#__PURE__*/React.createElement("form", {
-    className: "mt-4 flex overflow-hidden rounded-full border border-white/20 bg-white/5 p-1.5",
-    onSubmit: e => {
-      e.preventDefault();
-      setNews(true);
-    }
-  }, /*#__PURE__*/React.createElement("input", {
-    type: "email",
-    required: true,
-    placeholder: t.emailPh,
-    "aria-label": t.emailPh,
-    className: "min-w-0 flex-1 bg-transparent px-4 text-white placeholder:text-emerald-50/50 focus:outline-none"
-  }), /*#__PURE__*/React.createElement("button", {
-    type: "submit",
-    className: "shrink-0 rounded-full bg-gold px-5 py-2.5 font-bold text-ink transition hover:bg-[#E3B341]"
-  }, t.subscribe)), news && /*#__PURE__*/React.createElement("p", {
-    className: "mt-3 text-sm text-gold",
-    role: "status"
-  }, t.newsNote))), /*#__PURE__*/React.createElement("div", {
-    className: "border-t border-white/10"
-  }, /*#__PURE__*/React.createElement("div", {
-    className: "mx-auto flex max-w-wrap flex-wrap items-center justify-between gap-3 px-4 py-5 text-sm sm:px-6"
-  }, /*#__PURE__*/React.createElement("span", null, "\xA9 ", new Date().getFullYear(), " KH DREAM SERVICES LTD. ", t.rights), /*#__PURE__*/React.createElement("span", {
-    className: "flex gap-5"
-  }, /*#__PURE__*/React.createElement("a", {
-    href: "#home",
-    className: "inline-flex items-center transition hover:text-gold"
-  }, t.privacy), /*#__PURE__*/React.createElement("a", {
-    href: "#home",
-    className: "inline-flex items-center transition hover:text-gold"
-  }, t.terms))))), /*#__PURE__*/React.createElement("a", {
+  }, t.pageOf.replace("{a}", num(pageDest.length))))), /*#__PURE__*/React.createElement("a", {
     href: WA,
     target: "_blank",
     rel: "noreferrer",
