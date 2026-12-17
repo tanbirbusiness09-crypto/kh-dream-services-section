@@ -159,6 +159,16 @@ tailwind.config = { theme: { extend: {
   .filter-chip:hover{transform:translateY(-2px);border-color:#232A7A;color:#232A7A;box-shadow:0 12px 24px -14px rgba(0,0,0,.35)}
   .filter-chip.on:hover{color:#fff}
   .filter-chip:active{transform:translateY(0) scale(.97)}
+  .letter-row{display:flex;gap:6px;max-width:100%;overflow-x:auto;padding:2px 2px 8px;margin:0 -2px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+  .letter-row::-webkit-scrollbar{display:none}
+  @media (min-width:900px){.letter-row{flex-wrap:wrap;overflow:visible;padding-bottom:2px}}
+  .letter-btn{flex:0 0 auto;min-width:40px;min-height:44px;padding:0 10px;border-radius:999px;border:1px solid #E5E7EB;background:#fff;color:#374151;font-size:14px;font-weight:800;line-height:1;transition:transform .2s ease,background .2s ease,color .2s ease,border-color .2s ease,box-shadow .2s ease}
+  .letter-btn.letter-all{padding:0 16px}
+  .letter-btn:hover:not(:disabled){transform:translateY(-1px);border-color:#232A7A;color:#232A7A}
+  .letter-btn.on{background:#232A7A;border-color:#232A7A;color:#fff;box-shadow:0 12px 24px -14px rgba(0,0,0,.55)}
+  .letter-btn.on:hover{color:#fff}
+  .letter-btn.off{opacity:.32;cursor:not-allowed}
+  .letter-btn:focus-visible{outline:2px solid #ED1C24;outline-offset:2px}
   .dest{transition:transform .4s cubic-bezier(.22,.8,.3,1)}
   .dest:hover{transform:translateY(-7px)}
   .dest .card-img{transition:box-shadow .4s ease}
@@ -583,7 +593,14 @@ const ALIASES = {"Turkey":"Türkiye Turkiye","South Korea":"Korea Seoul","Czechi
 const VISA = {"United Kingdom":{"visa":"UK Visit Visa","docs":["Valid Passport","Previous Passports / Travel History","Valid Iqama","Passport-Size Photo","Family Information","Marriage Certificate (if applicable)","Saudi National Address","Exit Re-Entry Visa","Bank Statement (last 6 months)","Salary Slips (last 6 months)","NOC / Employer Letter","Bank Solvency Certificate","Sponsor's Financial Documents (if applicable)","Property / Business Documents (if available)","Educational Certificates"],"time":"7 working days (estimated)","fees":[["Visa Fee, 6 months (per person)","£135 (approx. 684 SAR)"],["Visa Fee, 5 years (per person)","£903 (approx. 4,569 SAR)"],["VFS / Biometric Appointment","£142 (approx. 699 SAR)"],["Our Service Charge","990 SAR"]],"notes":["Visa approval is subject to UKVI decision. Processing time may vary."]},"Canada":{"visa":"Visit Visa","docs":["Passport","Iqama / NID Translation","Photo (IRCC size)","National Address","Employment Details / Job History","Bank Statement (6 months), minimum 30,000 SAR","Salary Slip","Bank Solvency Certificate","NOC (Employer Letter)","Family Information (parents, spouse, children)","Marriage Certificate (if applicable)","Travel History (old visa copies)","Invitation Letter / Accommodation Details (if applicable)","Exit / Re-Entry","Educational Details (if applicable)","Phone Number","Email Address"],"time":"7 days","fees":[["Visa Fee","273 SAR"],["Biometrics","232 SAR"],["Total (visa fee + biometrics)","505 SAR (approx. 185 CAD)"],["Service Charge","1,000 SAR"]]},"Turkey":{"visa":"Tourist Visa, from Saudi Arabia","docs":["Valid Passport","Recent Photograph","Valid Saudi Iqama with suitable profession","Last 4 months Bank Statement with salary","Travel History: minimum 2 countries visited","Saudi National Address","NOC (No Objection Certificate)","Exit Re-Entry Visa Copy"],"fees":[["Appointment Fee","314 SAR"],["Embassy Fee","Approx. 650 SAR"],["Service Charge","500 SAR"]]},"Japan":{"visa":"Tourist Visa (e-Visa)","docs":["Passport","Iqama","Photo","NOC","Exit Re-Entry Visa","Bank Statement"],"time":"7 business days","fees":[["Service Fee","500 SAR"]]},"China":{"visa":"Business Visa 2026 (Canton Fair 140)","docs":["Original Passport (valid)","Photo (studio or lab print)","Iqama Copy (digital or Tawakkalna)"],"time":"15 working days (depends on the embassy)","fees":[["Service Charge","490 SAR"],["Visa Fee","As per embassy policy"]]},"Kenya":{"visa":"Tourist e-Visa","docs":["Passport Scan Copy","Photo","Occupation, Phone and Email","Confirmed Air Ticket","Confirmed Hotel Booking","Emergency Contact"],"time":"3 working days","fees":[["Total Cost","250 SAR"]],"notes":["Non-refundable."]},"Thailand":{"visa":"Tourist e-Visa","docs":["Passport","Photo","Iqama Card (Residence ID)","Bank Statement","Confirmed Air Ticket","Confirmed Hotel Booking","National Address"],"time":"8 to 10 working days","fees":[["Total Cost","400 SAR"]],"notes":["Non-refundable."]},"Malaysia":{"visa":"Tourist e-Visa","docs":["Passport Scan Copy","Previous Passport Scan Copy","Photo","Iqama Card","National Address","Bank Statement (minimum balance 8,000 SAR)","Confirmed Air Ticket","Hotel Booking (free or paid)"],"time":"8 to 10 working days","fees":[["Total Cost","399 SAR"]],"notes":["Non-refundable."]},"Singapore":{"visa":"Tourist e-Visa","docs":["Passport Scan Copy","Iqama (card and digital)","Recent Photo","Bank Statement (last 6 months)","Salary Slip (last 6 months)","NOC (Chamber of Commerce attested)","Travel History (if any)"],"time":"10 days","fees":[["Total Cost","1,100 SAR"]],"notes":["If the visa is rejected, 60% of the total amount is non-refundable."]},"Indonesia":{"visa":"Tourist Visa (Sticker Visa, Single Entry)","entry":"90 days validity, 60 days stay","docs":["Passport Copy","Recent Passport-Size Photo","Digital Iqama Copy","NOC (No Objection Certificate)","Bank Statement (last 3 or 4 months, minimum balance 7,500 SAR)"],"time":"7 to 10 working days","fees":[["Total Cost","799 SAR"]]},"Mongolia":{"visa":"Tourist e-Visa","docs":["Passport Biodata Copy","Photo","Confirmed Air Ticket","Invitation or Hotel Booking","Phone Number and Email Address","National Address"],"time":"2 days","fees":[["Offer Price","349 SAR"]]},"India":{"visa":"Tourist Sticker Visa (Single / Double Entry)","docs":["Passport: clear scan copy","Iqama: digital copy (downloaded via Absher)","Photo: recent colour photo (2×2 inches)","National Address: Saudi Arabia","Contact Details: email and phone number"],"time":"2 working days","fees":[["Service Charge","390 SAR"],["Embassy Fee","88 SAR"]],"notes":["For a Double Entry visa, an Appointment Letter from the designated Embassy in India where you will appear is also required."]},"Georgia":{"visa":"Tourist Visa (On Arrival)","entry":"From Saudi Arabia, for Iqama holders","docs":["Passport Scan (6 months validity)","Recent Photo (white background)","Iqama (translated, 1+ year validity)","Travel Insurance (covering the full stay in Georgia)","Confirmed Return Air Ticket","Confirmed Hotel Booking for the entire trip","Valid Exit Re-Entry Visa from Saudi Arabia","Cash for daily travel expenses at 50 USD per day"],"time":"Approx. 3 working days","fees":[["Service Cost","300 SAR"]],"notes":["Service cost covers file preparation and is non-refundable.","Visa approval always depends on the Georgian immigration decision."]},"South Africa":{"visa":"Tourist Visa (Sticker Visa)","docs":["Passport","Iqama","Photo (2 copies)","Bank Statement (3 months)","NOC","Exit Re-Entry (2 months)"],"time":"2 days","fees":[["Offer Price","490 SAR"],["Embassy Fee","90 SAR or 237 SAR"]]},"Egypt":{"visa":"Tourist Sticker Visa","entry":"For Bangladeshi passport holders in Saudi Arabia","docs":["Original Passport","Saudi Iqama (original and copy, 6 months validity)","Exit Re-Entry Visa (3 months validity)","Passport-Size Photos (2 copies)","NOC / Employment and Salary Certificate"],"time":"3 working days","fees":[["Embassy Visa Fee","260 SAR"],["Service Fee","420 SAR"]],"notes":["Submission location: Egyptian Consulate, Riyadh, Saudi Arabia."]},"Russia":{"visa":"Tourist Visa (Sticker Visa)","docs":["Original Passport","Iqama Card","Passport-Size Photo (2 pieces)"],"time":"Up to 30 days","fees":[["Visa Cost","2,750 SAR"],["Advance","1,500 SAR"]]},"United Arab Emirates":{"visa":"UAE (Dubai) Tourist e-Visa (30-Day Single Entry)","docs":["Passport","Iqama (original, Absher and Tawakkalna)","Photo"],"time":"10 working days","fees":[["Visa Cost","2,500 SAR"]]},"Qatar":{"visa":"Tourist Visa for Saudi Residents","docs":["Passport (minimum 3 months validity)","Recent Photo","Valid Iqama (3+ months validity required)"],"time":"1 day","fees":[["Package Price","199 SAR"]],"notes":["Visa and health insurance are included.","Good profession: no hotel booking needed.","Normal profession: hotel booking is mandatory."]},"Sri Lanka":{"visa":"Tourist Visa (ETA)","docs":["Passport","Photo","Email and Phone Number","National Address"],"time":"3 days","fees":[["Visa Fee","150 SAR"]],"notes":["Travellers must go with a confirmed hotel booking and a return flight ticket."]},"South Korea":{"visa":"Tourist e-Visa","docs":["Passport","Iqama","Photo","Bank Statement (3 months), minimum balance 30,000 SAR","NOC","National Address","Exit Re-Entry (2 months)","Resident Report from Absher"],"time":"2 days","fees":[["Offer Price","650 SAR"],["Embassy Fee","160 SAR"]],"notes":["You must have stayed in Saudi Arabia for at least 2 years."]},"Philippines":{"visa":"Tourist Visa (Sticker)","docs":["Passport","Photo","Iqama Card (Residence ID)","Bank Statement (last 3 months)","NOC / Letter of Employer / Sponsor","Police Clearance with MOFA","Exit / Re-Entry Visa"],"time":"7 working days","fees":[["Service Charge","400 SAR"],["Embassy Fee","120 SAR"]]},"Afghanistan":{"docs":["Passport Scan Copy","Photo"]},"Armenia":{"visa":"Tourist e-Visa","docs":["Passport Scan Copy","Photo","Iqama Copy (3+ months validity)","Bank Statement (last 3 months)","Confirmed Air Ticket","Confirmed Hotel Booking","Travel Insurance","Invitation Letter (if any)"],"time":"7 working days","fees":[["Total Cost","999 SAR"]],"notes":["Non-refundable."]},"Azerbaijan":{"visa":"Tourist Visa (On Arrival)","entry":"From Saudi Arabia, for Iqama holders","docs":["Passport Biodata Page","Photo","Iqama Copy (translated, 6+ months validity)","Travel Insurance","Return Air Ticket","Hotel Booking","Exit Re-Entry Visa","Travel cash (approx. $50 per day)"],"time":"3 working days","fees":[["Service Cost","300 SAR"]],"notes":["Service cost covers file preparation and is non-refundable.","Visa approval depends on Azerbaijan immigration."]},"Bahrain":{"visa":"Visa for Bangladeshi Nationals Residing in Saudi Arabia","docs":["Passport (minimum 6 months validity for e-Visa)","Valid Saudi Iqama (held for at least 3 months and valid for at least 3 more months)","Confirmed Return Air Ticket","Hotel Booking or Host's ID Reader Printout"],"fees":[["Online e-Visa and government fees: 2 weeks, single entry","199 SAR"],["Online e-Visa and government fees: 3 months, multiple entry","269 SAR"],["Online e-Visa and government fees: 1 year, multiple entry","647 SAR"],["Visa on Arrival and government fees: 2 weeks, single entry","50 SAR"],["Visa on Arrival and government fees: 3 months, multiple entry","119 SAR"]]},"Bangladesh":{"docs":["Passport","Photo","Iqama"]},"Bhutan":{"docs":["Passport Scan Copy","Photo"]},"Brunei":{"visa":"Brunei Darussalam Tourist Visa (3 Months)","docs":["Application Form","Passport","Iqama","Photos","Bank Statement (last 3 months, minimum balance 8,000 SAR)","NOC","Exit Re-Entry Visa","Hotel Reservations","Flight Ticket"],"time":"21 to 28 days","fees":[["Visa Cost: Single Entry","60 SAR"],["Visa Cost: e-Visa","535 SAR"],["Visa Cost: Visa on Arrival","480 SAR"],["Service Cost","400 SAR"]]},"Cambodia":{"docs":["Passport","Photo"]},"Iraq":{"visa":"Tourist e-Visa","docs":["Passport Biodata Copy","Photo","Confirmed Invitation (Sponsor)","Bank Statement","Health Certificate (blood test)","Confirmed Hotel Booking","Confirmed Air Ticket"],"time":"7 days","fees":[["Offer Price","499 SAR"]]},"Jordan":{"visa":"Tourist e-Visa for Saudi Residents","docs":["Passport Scan Copy","Iqama (minimum 6 months validity)","Passport-Size Photo","National Address"],"time":"7 to 15 working days","fees":[["Single Entry (1 month)","535 SAR"],["Single Entry (3 months)","620 SAR"],["Multiple Entry (6 months)","940 SAR"]],"notes":["Fees are the total package cost."]},"Kuwait":{"visa":"Tourist e-Visa","docs":["Passport Copy","Recent Photo","Valid Iqama (good profession and 6+ months validity required)"],"time":"1 day","fees":[["Cost","249 SAR"]]},"Laos":{"visa":"Lao PDR Tourist Visa","docs":["Passport Scan Copy (minimum 6 months validity)","Iqama (card and digital copy)","Recent Passport-Size Photo (white background, 4×6 cm)","Bank Statement (last 6 months)","Salary Slip (last 3 months)","NOC (Chamber of Commerce attested)","Hotel Booking Confirmation (Laos)","Return / Onward Flight Ticket","Travel History (if any)"],"time":"3 to 5 working days","fees":[["Total Cost","188 SAR"]],"notes":["Includes the visa fee, which is paid in USD cash or by card."]},"Lebanon":{"visa":"Tourist Visa","docs":["Original Passport","Passport-Size Photograph","Iqama (minimum 6 months validity, Absher copy)","No Objection Certificate (NOC)","Bank Statement (last 3 months)","Exit and Re-Entry Visa","Health Insurance"],"time":"Approximately 3 working days","fees":[["Visa Fee: Single Entry","330 SAR"],["Visa Fee: Double Entry","470 SAR"],["Visa Fee: Multiple Entry","660 SAR"],["Service Charge","349 SAR"]],"notes":["Total Cost = Visa Fee + Service Charge."]},"Maldives":{"visa":"Tourist Visa","docs":["Passport Scan Copy","Iqama Digital Copy","Photo","Confirmed Air Ticket","Confirmed Hotel Booking"],"time":"2 working days","fees":[["Service Charges","200 SAR"]],"notes":["Non-refundable."]},"Myanmar":{"docs":["Passport","Photo"]},"Nepal":{"visa":"SAARC Nationals (Bangladesh, Pakistan, Sri Lanka): 1st Tour, Visa on Arrival","docs":["Passport","Confirmed Hotel Booking","Confirmed Air Ticket"]},"Oman":{"visa":"Tourist e-Visa","docs":["Passport Copy","Recent Photo","Valid Iqama (good profession and 6+ months validity)"],"time":"1 day","fees":[["Total Cost","199 SAR"]]},"Pakistan":{"visa":"Tourist e-Visa","docs":["Passport Biodata Copy","Photo","Sponsor or Hotel Booking","Email Address"],"time":"7 to 10 days","fees":[["Offer Price","249 SAR"]]},"Saudi Arabia":{"visa":"Visit Visa (1-Year Multiple Entry)","entry":"Eligibility: any one of the following. Valid visa from US / UK / Schengen; permanent residence in US / UK / EU; valid residence (Iqama) in GCC countries.","docs":["Passport Scan Copy (minimum 6 months validity)","Recent Photo","Residency Permit / Iqama (minimum 3 months validity)","Current Address"],"time":"7 business days","fees":[["Total Cost","800 SAR"]],"notes":["Includes insurance."]},"Ethiopia":{"visa":"Tourist e-Visa","docs":["Passport Scan Copy","Photo","Iqama Scan Copy","National Address","Email Address","Confirmed Hotel Booking"],"time":"3 working days","fees":[["Total Cost","400 SAR"]],"notes":["Non-refundable."]},"Madagascar":{"visa":"Tourist e-Visa","docs":["Passport Scan Copy","Valid Phone Number","Valid Email"],"time":"2 days","fees":[["Total Cost","300 SAR"]],"notes":["Non-refundable."]},"Tunisia":{"visa":"Tourist Sticker Visa","docs":["Original Passport","Passport-Size Photograph","Iqama (Absher copy)","No Objection Certificate (NOC)"],"time":"Approximately 10 business days","fees":[["Total Cost","1,499 SAR"]]},"Uganda":{"visa":"Tourist e-Visa","docs":["Passport Scan Copy","Photo","Iqama Scan Copy","Return Air Ticket","Hotel Booking","Travel History (last 5 years)"],"time":"2 working days","fees":[["Total Cost","350 SAR"]],"notes":["Non-refundable."]},"Zimbabwe":{"visa":"Tourist e-Visa","docs":["Passport Biodata Copy","Photo","Confirmed Hotel Booking","Phone Number and Email Address"],"time":"2 days","fees":[["Offer Price","299 SAR"]]},"Mexico":{"visa":"Tourist Visa (Sticker Visa, 3-Month Multiple Entry)","docs":["Passport (6 months validity)","Iqama (any profession)","Photo (2 copies)","Bank Statement (last 6 months)","NOC / Employment Letter"],"time":"5 working days","fees":[["Service Fee","490 SAR"],["Embassy Fee","199 SAR"]],"notes":["Embassy interview is mandatory."]}};
 const SCHENGEN = {"visa":"Schengen Visit Visa","docs":["Valid Original Passport","Iqama (Absher copy)","Photo","NOC by Chamber of Commerce","Bank Statement (last 6 months)","Salary Slips (last 6 months)","National Address","Exit and Re-Entry Visa","Employment Certificate"],"time":"Estimated 7 days","fees":[["Travel Insurance","307 SAR"],["Document Translation","100 SAR per page"],["VFS Service Fee","220 SAR"],["Visa Application Fee","450 SAR"],["Service Charge","700 SAR"],["Total Estimated Cost","1,777 SAR"]],"notes":["These requirements apply to all 29 Schengen countries.","Fees and processing times may vary; visa approval is subject to embassy discretion."]};
 const SCHENGEN_LIST = ["Austria","Belgium","Bulgaria","Croatia","Czechia","Denmark","Estonia","Finland","France","Germany","Greece","Hungary","Iceland","Italy","Latvia","Liechtenstein","Lithuania","Luxembourg","Malta","Netherlands","Norway","Poland","Portugal","Romania","Slovakia","Slovenia","Spain","Sweden","Switzerland"];
-const REGIONS = [["all","All Destinations","সব গন্তব্য"],["asia","Asia","এশিয়া"],["gcc","GCC","জিসিসি"],["europe","Europe","ইউরোপ"],["americas","Americas","আমেরিকা"],["africa","Africa","আফ্রিকা"],["oceania","Oceania","ওশেনিয়া"]];
+const REGIONS = [["all","All Countries","সব দেশ"],["schengen","Schengen","শেনজেন"],["europe-non","Non-Schengen Europe","নন-শেনজেন ইউরোপ"],["gcc","GCC","জিসিসি (GCC)"],["asia","Asia (non-GCC)","এশিয়া (GCC ছাড়া)"],["africa","Africa","আফ্রিকা"],["americas","Americas","আমেরিকা"],["oceania","Oceania","ওশেনিয়া"]];
+DEST.sort((a, b) => a[0].localeCompare(b[0], 'en'));
+const isSchengenC = en => SCHENGEN_LIST.indexOf(en) >= 0;
+const isGccC = en => REGION[en] === 'gcc';
+const regionKeyOf = en => isSchengenC(en) ? 'schengen' : REGION[en] === 'europe' ? 'europe-non' : REGION[en];
+const inRegion = (en, key) => key === 'all' || regionKeyOf(en) === key;
+const groupTag = (en, bn) => isSchengenC(en) ? (bn ? 'শেনজেন' : 'Schengen') : isGccC(en) ? (bn ? 'জিসিসি' : 'GCC') : null;
+const LETTERS = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ'.split('');
 const SERVICES = [[P.cal, "Appointment Booking", "অ্যাপয়েন্টমেন্ট বুকিং", "We book your visa appointment at a suitable centre and time, so you never miss an available slot.", "উপযুক্ত সেন্টার ও সময়ে আপনার ভিসা অ্যাপয়েন্টমেন্ট বুক করে দিই, যাতে স্লট মিস না হয়।"], [P.form, "Application Form Filling", "আবেদন ফর্ম পূরণ", "Our team fills your application form carefully and consistently, reducing errors and delays.", "আমাদের টিম যত্নে ও সঠিকভাবে আবেদন ফর্ম পূরণ করে, ভুল ও বিলম্ব কমায়।"], [P.plane, "Flight Reservation for Visa", "ভিসার জন্য ফ্লাইট রিজার্ভেশন", "We arrange a flight reservation that matches your travel dates and visa requirements.", "আপনার ভ্রমণের তারিখ ও ভিসার শর্ত অনুযায়ী ফ্লাইট রিজার্ভেশন করে দিই।"], [P.hotel, "Hotel Reservation for Visa", "ভিসার জন্য হোটেল রিজার্ভেশন", "Hotel reservations aligned with your itinerary, ready to submit with your application.", "আপনার আইটিনেরারির সাথে মিলিয়ে হোটেল রিজার্ভেশন, আবেদনের সাথে জমা দেওয়ার জন্য প্রস্তুত।"], [P.mail, "Covering Letter (Embassy)", "কভারিং লেটার (এমব্যাসি)", "A clear, professional cover letter that explains your trip and strengthens your file.", "স্পষ্ট ও পেশাদার কভার লেটার যা আপনার ভ্রমণের উদ্দেশ্য বুঝিয়ে ফাইল শক্তিশালী করে।"], [P.list, "Detailed Travel Itinerary", "বিস্তারিত ট্রাভেল আইটিনেরারি", "A day-by-day travel plan that presents your trip clearly to the visa officer.", "দিন অনুযায়ী ভ্রমণ পরিকল্পনা যা ভিসা অফিসারের কাছে আপনার সফর স্পষ্টভাবে তুলে ধরে।"]];
 const REVIEWS = [1, 2, 3, 4, 5, 6].map(i => ({
   textEn: "This is a sample placeholder review. Real client feedback about document preparation, appointment support and clear step-by-step guidance will appear here once reviews are added. The card layout, stars and expandable text show exactly how each genuine review will look on this page.",
@@ -699,7 +716,7 @@ function CountryDetail({ dest, bn, onBack }) {
   const [tab, setTab] = useState('tourist');
   const [openFaq, setOpenFaq] = useState(0);
   useEffect(() => { setTab('tourist'); setOpenFaq(0); }, [en]);
-  const regionRow = REGIONS.find(r => r[0] === REGION[en]);
+  const regionRow = REGIONS.find(r => r[0] === regionKeyOf(en));
   const regionName = regionRow ? (bn ? regionRow[2] : regionRow[1]) : '';
   const num = n => bn ? String(n).replace(/\d/g, d => '০১২৩৪৫৬৭৮৯'[d]) : n;
   const L = bn ? {
@@ -1000,6 +1017,7 @@ function App() {
   const [showTop, setShowTop] = useState(false);
   const [destPage, setDestPage] = useState(1);
   const [region, setRegion] = useState('all');
+  const [letter, setLetter] = useState('all');
   const [destOpen, setDestOpen] = useState(false);
   const [selected, setSelected] = useState(null);
   const [detail, setDetail] = useState(null);
@@ -1032,11 +1050,18 @@ function App() {
     return () => window.removeEventListener('scroll', on);
   }, []);
   const PER_PAGE = 20;
-  const filteredDest = region === 'all' ? DEST : DEST.filter(d => REGION[d[0]] === region || (region === 'asia' && REGION[d[0]] === 'gcc'));
+  const filteredDest = DEST.filter(d => inRegion(d[0], region) && (letter === 'all' || d[0].charAt(0).toUpperCase() === letter));
   const pageCount = Math.max(1, Math.ceil(filteredDest.length / PER_PAGE));
   const safePage = Math.min(destPage, pageCount);
   const pageDest = filteredDest.slice((safePage - 1) * PER_PAGE, safePage * PER_PAGE);
-  const pickRegion = r => { setRegion(r); setDestPage(1); };
+  const letterCount = L => DEST.filter(d => inRegion(d[0], region) && d[0].charAt(0).toUpperCase() === L).length;
+  const pickRegion = r => {
+    setRegion(r);
+    if (letter !== 'all' && !DEST.some(d => inRegion(d[0], r) && d[0].charAt(0).toUpperCase() === letter)) setLetter('all');
+    setDestPage(1);
+  };
+  const pickLetter = L => { setLetter(L); setDestPage(1); };
+  const clearFilters = () => { setRegion('all'); setLetter('all'); setDestPage(1); };
   const scrollToDetail = () => {
     requestAnimationFrame(() => window.scrollTo({ top: 0, behavior: 'instant' }));
   };
@@ -1180,7 +1205,7 @@ function App() {
                   type: "button", role: "option", "aria-selected": selected === en,
                   onClick: () => pickCountry(en),
                   className: "flex h-[34px] min-h-[34px] w-full shrink-0 items-center gap-2.5 px-4 text-left text-[14px] transition-colors hover:bg-[#F9FAFB] " + (selected === en ? "bg-[#F3F4F6] font-bold text-[#232A7A]" : "text-[#374151]")
-                }, h(Flag, { code: code, small: true }), h("span", { className: "min-w-0 flex-1 truncate" }, bn ? bnName : en), h("span", { className: "shrink-0 text-[11px] font-semibold text-[#9CA3AF]" }, (FACTS[en] ? (bn ? FACTS[en][4] : FACTS[en][3]) : ""))))),
+                }, h(Flag, { code: code, small: true }), h("span", { className: "min-w-0 flex-1 truncate" }, bn ? bnName : en), h("span", { className: "shrink-0 text-[11px] font-semibold text-[#9CA3AF]" }, (groupTag(en, bn) || (FACTS[en] ? (bn ? FACTS[en][4] : FACTS[en][3]) : "")))))),
             DEST.filter(d => (d[0] + " " + d[1] + " " + (ALIASES[d[0]] || "")).toLowerCase().includes(destQuery.trim().toLowerCase())).length === 0 && h("li", { className: "px-4 py-3 text-[13.5px] font-semibold text-[#9CA3AF]" }, bn ? "কোনো দেশ পাওয়া যায়নি" : "No country found"))))))), React.createElement("div", {
     className: detailDest ? "dest-wrap" : "dest-wrap pb-16 pt-[68px] sm:pb-20 sm:pt-[76px]"
   }, detailDest ? React.createElement(CountryDetail, {
@@ -1190,10 +1215,12 @@ function App() {
   }) : null, React.createElement("div", {
     ref: destRef,
     className: detailDest ? "hidden" : "scroll-mt-24"
-  }, React.createElement("p", {
-    className: "anim-up text-[12px] font-extrabold uppercase tracking-[.22em] text-[#232A7A]"
-  }, bn ? "ফিচার্ড গন্তব্য" : "Featured Destinations"), React.createElement("div", {
-    className: "mt-4 flex flex-wrap gap-2 sm:gap-2.5",
+  }, h("h2", {
+    className: "anim-up text-[26px] font-extrabold leading-tight tracking-tight text-[#161616] sm:text-[32px]"
+  }, bn ? "আপনার " : "Choose your ", h("span", { className: "text-[#ED1C24]" }, bn ? "গন্তব্য" : "destination"), bn ? " বেছে নিন" : ""), h("p", {
+    className: "anim-up mt-1.5 max-w-[680px] text-[14px] font-medium leading-relaxed text-[#6B7280] sm:text-[15px]"
+  }, bn ? "দেশগুলো A–Z অনুযায়ী সাজানো আছে। অঞ্চল বা অক্ষর দিয়ে ফিল্টার করুন, অথবা ওপরে সার্চ করে সহজে আপনার দেশটি খুঁজে নিন।" : "Countries are listed A–Z. Filter by region or letter, or search above to find your country quickly."), React.createElement("div", {
+    className: "mt-5 flex flex-wrap gap-2 sm:gap-2.5",
     role: "group",
     "aria-label": bn ? "অঞ্চল অনুযায়ী ফিল্টার" : "Filter by region"
   }, REGIONS.map(([key, enLabel, bnLabel], i) => React.createElement("button", {
@@ -1203,11 +1230,41 @@ function App() {
     "aria-pressed": region === key,
     style: { animationDelay: (i * 70) + "ms" },
     className: "filter-chip min-h-[44px] rounded-full px-4 py-2.5 text-[13.5px] font-bold sm:px-5 sm:text-[14.5px] " + (region === key ? "on bg-[#232A7A] text-white shadow-[0_16px_30px_-14px_rgba(0,0,0,.6)]" : "border border-[#E5E7EB] bg-white text-[#374151]")
-  }, bn ? bnLabel : enLabel, React.createElement("span", { className: "ml-1.5 rounded-full px-1.5 py-0.5 text-[11px] font-extrabold " + (region === key ? "bg-white/20 text-white" : "bg-[#EEF0FA] text-[#232A7A]") }, num(key === "all" ? DEST.length : DEST.filter(d => REGION[d[0]] === key || (key === "asia" && REGION[d[0]] === "gcc")).length)))), React.createElement("div", {
-    key: region + "-" + safePage,
+  }, bn ? bnLabel : enLabel, React.createElement("span", { className: "ml-1.5 rounded-full px-1.5 py-0.5 text-[11px] font-extrabold " + (region === key ? "bg-white/20 text-white" : "bg-[#EEF0FA] text-[#232A7A]") }, num(DEST.filter(d => inRegion(d[0], key)).length))))),
+  h("div", { className: "mt-4 min-w-0", role: "group", "aria-label": bn ? "অক্ষর অনুযায়ী ফিল্টার (A–Z)" : "Filter by letter (A–Z)" },
+    h("div", { className: "letter-row" },
+      h("button", {
+        type: "button", onClick: () => pickLetter('all'), "aria-pressed": letter === 'all',
+        title: bn ? "সব অক্ষর" : "All letters",
+        className: "letter-btn letter-all" + (letter === 'all' ? " on" : "")
+      }, bn ? "সব" : "All"),
+      LETTERS.map(L => {
+        const c = letterCount(L);
+        return h("button", {
+          key: L, type: "button", disabled: c === 0, onClick: () => pickLetter(L),
+          "aria-pressed": letter === L,
+          "aria-label": (bn ? L + " দিয়ে শুরু হওয়া দেশ: " : "Countries starting with " + L + ": ") + num(c),
+          title: L + " · " + num(c) + (bn ? "টি দেশ" : c === 1 ? " country" : " countries"),
+          className: "letter-btn" + (letter === L ? " on" : "") + (c === 0 ? " off" : "")
+        }, L);
+      }))),
+  (region !== 'all' || letter !== 'all') && h("div", { className: "mt-2 flex flex-wrap items-center gap-x-2 gap-y-1 text-[13.5px] font-semibold text-[#6B7280]" },
+    h("span", null, num(filteredDest.length) + (bn ? "টি দেশ" : filteredDest.length === 1 ? " country" : " countries") + (letter !== 'all' ? (bn ? " — “" + letter + "” দিয়ে শুরু" : " starting with “" + letter + "”") : "")),
+    h("button", {
+      type: "button", onClick: clearFilters,
+      className: "min-h-[36px] px-1 font-extrabold text-[#ED1C24] underline-offset-2 hover:underline"
+    }, bn ? "ফিল্টার মুছুন" : "Clear filters")),
+  filteredDest.length === 0 && h("div", { className: "mt-10 rounded-[18px] border border-[#E7E7EA] bg-[#FAFAFA] px-5 py-10 text-center" },
+    h("p", { className: "text-[16px] font-extrabold text-[#232A7A]" }, bn ? "এই ফিল্টারে কোনো দেশ নেই" : "No countries match this filter"),
+    h("button", {
+      type: "button", onClick: clearFilters,
+      className: "btn-lift mt-4 inline-flex min-h-[44px] items-center rounded-full bg-[#232A7A] px-6 text-[14px] font-extrabold text-white"
+    }, bn ? "সব দেশ দেখুন" : "Show all countries")),
+  React.createElement("div", {
+    key: region + "-" + letter + "-" + safePage,
     className: "mt-7 grid grid-cols-2 gap-x-4 gap-y-9 sm:gap-x-5 sm:gap-y-11 lg:grid-cols-4 lg:gap-x-6 lg:gap-y-12"
   }, pageDest.map(([en, bnName, img, alt, badge, code, pos], idx) => /*#__PURE__*/React.createElement(Reveal, {
-    key: region + "-" + safePage + "-" + en,
+    key: region + "-" + letter + "-" + safePage + "-" + en,
     delay: (idx % 4) * 90,
     className: "min-w-0"
   }, /*#__PURE__*/React.createElement("button", {
@@ -1223,15 +1280,16 @@ function App() {
     loading: "lazy",
     style: { objectPosition: pos || "center" },
     className: "h-full w-full object-cover"
-  }), badge && /*#__PURE__*/React.createElement("span", {
-    className: "card-badge absolute left-3 top-3 inline-flex items-center gap-1.5 rounded-full bg-white px-2.5 py-1.5 text-[10.5px] font-bold leading-none text-[#161616] shadow-[0_8px_20px_-8px_rgba(0,0,0,.45)] sm:left-3.5 sm:top-3.5 sm:px-3 sm:text-xs"
-  }, /*#__PURE__*/React.createElement("span", {
-    className: "text-[#ED1C24]"
-  }, /*#__PURE__*/React.createElement(Icon, {
-    d: badge === "trending" ? P.trend : P.flame,
-    size: 13,
-    sw: 2.2
-  })), badge === "trending" ? t.trending : t.popular), /*#__PURE__*/React.createElement("span", {
+  }), (badge || groupTag(en, bn)) && h("span", {
+    className: "absolute left-3 top-3 flex flex-col items-start gap-1.5 sm:left-3.5 sm:top-3.5"
+  },
+    badge && h("span", {
+      className: "card-badge inline-flex items-center gap-1.5 rounded-full bg-white px-2.5 py-1.5 text-[10.5px] font-bold leading-none text-[#161616] shadow-[0_8px_20px_-8px_rgba(0,0,0,.45)] sm:px-3 sm:text-xs"
+    }, h("span", { className: "text-[#ED1C24]" }, h(Icon, { d: badge === "trending" ? P.trend : P.flame, size: 13, sw: 2.2 })), badge === "trending" ? t.trending : t.popular),
+    groupTag(en, bn) && h("span", {
+      className: "card-badge inline-flex items-center gap-1.5 rounded-full px-2.5 py-1.5 text-[10.5px] font-extrabold leading-none text-white shadow-[0_8px_20px_-8px_rgba(0,0,0,.45)] sm:px-3 sm:text-xs " + (isGccC(en) ? "bg-[#0B7A3E]" : "bg-[#232A7A]")
+    }, h("span", { "aria-hidden": "true", className: "h-1.5 w-1.5 rounded-full bg-white/90" }), groupTag(en, bn))
+  ), /*#__PURE__*/React.createElement("span", {
     "aria-hidden": "true",
     className: "card-arrow absolute bottom-3.5 right-3.5 grid h-9 w-9 place-items-center rounded-full bg-[#232A7A] text-white opacity-0 shadow-[0_12px_24px_-10px_rgba(0,0,0,.55)]"
   }, /*#__PURE__*/React.createElement(Icon, {
@@ -1271,7 +1329,7 @@ function App() {
     className: "page-btn"
   }, /*#__PURE__*/React.createElement("span", {
     className: "hidden min-[520px]:inline"
-  }, t.next), "›")))))), showTop && /*#__PURE__*/React.createElement("button", {
+  }, t.next), "›"))))), showTop && /*#__PURE__*/React.createElement("button", {
     onClick: () => window.scrollTo({
       top: 0,
       behavior: 'smooth'
