@@ -165,7 +165,7 @@ tailwind.config = { theme: { extend: {
   .dest:hover .card-img{box-shadow:0 26px 44px -18px rgba(0,0,0,.35)}
   .dest img{transition:transform .7s cubic-bezier(.22,.8,.3,1)}
   .dest:hover img{transform:scale(1.09)}
-  .dest .card-arrow{opacity:0;transform:translate(10px,10px) scale(.82);transition:opacity .35s ease,transform .45s cubic-bezier(.22,.8,.3,1),background-color .3s ease,box-shadow .3s ease;will-change:opacity,transform}
+  .dest .card-arrow{opacity:0;transform:translate(10px,10px) scale(.82);transition:opacity .35s ease,transform .45s cubic-bezier(.22,.8,.3,1);will-change:opacity,transform}
   .dest:hover .card-arrow,.dest:focus-visible .card-arrow{opacity:1;transform:translate(0,0) scale(1)}
   .dest .card-badge{transition:transform .35s ease}
   .dest:hover .card-badge{transform:translateY(-2px)}
@@ -1233,11 +1233,11 @@ function App() {
     sw: 2.2
   })), badge === "trending" ? t.trending : t.popular), /*#__PURE__*/React.createElement("span", {
     "aria-hidden": "true",
-    className: "card-arrow absolute bottom-3.5 right-3.5 grid h-9 w-9 place-items-center rounded-full bg-[#ED1C24] text-white opacity-0 shadow-[0_12px_24px_-10px_rgba(237,28,36,.55)]"
+    className: "card-arrow absolute bottom-3 right-3.5 grid place-items-center text-[#ED1C24] opacity-0 [filter:drop-shadow(0_2px_6px_rgba(0,0,0,.55))_drop-shadow(0_0_3px_rgba(255,255,255,.95))]"
   }, /*#__PURE__*/React.createElement(Icon, {
     d: P.arrowR,
-    size: 16,
-    sw: 2.2
+    size: 24,
+    sw: 2.6
   }))), /*#__PURE__*/React.createElement("span", {
     className: "mt-3 flex items-center gap-2"
   }, /*#__PURE__*/React.createElement(Flag, {
